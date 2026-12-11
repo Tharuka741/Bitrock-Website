@@ -25,18 +25,18 @@ export function Process() {
         {steps.map((s) => (
           <li
             key={s.n}
-            className="grow-panel relative min-h-[300px] min-w-0 flex-[1_1_0] overflow-hidden bg-ink-3 text-paper"
+            className="step-panel relative min-h-[300px] min-w-0 flex-[1_1_0] overflow-hidden bg-ink-3 text-paper"
           >
-            <Image src={s.image} alt="" fill sizes="(min-width: 900px) 40vw, 100vw" className="object-cover" />
+            <Image src={s.image} alt="" fill sizes="(min-width: 900px) 40vw, 100vw" className="step-img object-cover" />
             <div className="absolute inset-0 bg-ink/55" />
             <div className="absolute inset-0 flex flex-col justify-between p-7">
-              <span className="eyebrow text-mist">STEP {s.n}</span>
+              <span className="eyebrow font-bold text-paper">STEP {s.n}</span>
               <div>
                 <div className="font-display text-[110px] leading-[0.85] font-black text-orange wdth-125" aria-hidden="true">
                   {s.n}
                 </div>
                 <h3 className="mt-3.5 font-display text-[28px] font-extrabold wdth-108">{s.title}</h3>
-                <p className="mt-2 text-[15px] leading-normal text-mist">{s.body}</p>
+                <p className="mt-2 text-[15px] leading-normal font-semibold text-paper">{s.body}</p>
               </div>
             </div>
           </li>

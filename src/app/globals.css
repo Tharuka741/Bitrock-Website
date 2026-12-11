@@ -171,13 +171,75 @@
     opacity: 0;
   }
 
-  /* Process panels widen on hover (desktop only) */
-  @media (width >= 56.25rem) {
-    .grow-panel {
-      transition: flex-grow 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Process photos: black and white until their panel is hovered, with a
+     slow, slight zoom. Only where a pointer can hover; touch screens keep
+     the colour. */
+  @media (hover: hover) {
+    .step-img {
+      filter: grayscale(1);
+      transition:
+        filter 0.6s ease,
+        transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
-    .grow-panel:hover {
-      flex-grow: 2.2;
+    .step-panel:hover .step-img {
+      filter: grayscale(0);
+      transform: scale(1.04);
+    }
+  }
+
+  /* Capability tiles. One element per tile: the open one grows while the
+     previous one shrinks, the dark fill fades in, and the details arrive
+     once the tile is mostly open (and leave quickly when it closes). */
+  .cap-tile {
+    background: #fff;
+    border-color: var(--color-mist);
+    transition:
+      flex-grow 0.7s cubic-bezier(0.65, 0, 0.35, 1),
+      background-color 0.45s ease,
+      border-color 0.45s ease;
+  }
+  .cap-tile[data-open="true"] {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+  }
+  .cap-tile[data-open="false"]:hover {
+    border-color: var(--color-stone);
+  }
+  .cap-closed {
+    transition: opacity 0.35s ease 0.3s;
+  }
+  .cap-closed[data-open="true"] {
+    opacity: 0;
+    pointer-events: none;
+    transition-duration: 0.15s;
+    transition-delay: 0s;
+  }
+  .cap-open {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease;
+  }
+  .cap-open[data-open="true"] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.45s ease 0.35s,
+      transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s;
+  }
+  @media (width >= 56.25rem) {
+    .cap-tile {
+      flex: 1 1 0;
+      /* Width of an open tile, so its details are laid out at their final
+         width from the start and never reflow mid-animation. Free space is
+         the row (container minus 80px padding) minus six 8px gaps, six
+         tiles' 2px borders and the CTA's 44px padding; the open tile gets
+         4.2 of 10.8 shares, plus its own border. */
+      --cap-open-w: calc((min(1320px, 100vw) - 80px - 48px - 12px - 44px) * 4.2 / 10.8 + 2px);
+    }
+    .cap-tile[data-open="true"] {
+      flex-grow: 4.2;
     }
   }
 

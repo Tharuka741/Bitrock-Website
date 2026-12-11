@@ -43,7 +43,6 @@ export const pillars = [
 
 export type Capability = {
   title: string;
-  short: string;
   desc: string;
   tags: string[];
 };
@@ -51,7 +50,6 @@ export type Capability = {
 export const capabilities: Capability[] = [
   {
     title: "Market Research & Intelligence",
-    short: "research",
     desc: "Primary and secondary research that gives you an accurate, current picture of your market, customers and competitors.",
     tags: [
       "Market sizing (TAM, SAM, SOM)",
@@ -63,7 +61,6 @@ export const capabilities: Capability[] = [
   },
   {
     title: "Data & Analytics",
-    short: "analytics",
     desc: "We collect, structure and analyse data so your decisions rest on evidence, not instinct.",
     tags: [
       "Survey design & fieldwork",
@@ -76,7 +73,6 @@ export const capabilities: Capability[] = [
   },
   {
     title: "Corporate Strategy",
-    short: "strategy",
     desc: "We help leadership teams set direction, allocate resources and plan for what comes next.",
     tags: [
       "Strategic planning & roadmaps",
@@ -89,7 +85,6 @@ export const capabilities: Capability[] = [
   },
   {
     title: "Growth & Go-to-Market",
-    short: "growth",
     desc: "Strategies that take products, services and brands into new markets and new customer segments.",
     tags: [
       "Market entry",
@@ -102,7 +97,6 @@ export const capabilities: Capability[] = [
   },
   {
     title: "Operations Optimisation",
-    short: "operations",
     desc: "Evidence-based improvements that raise productivity, improve service and reduce cost.",
     tags: [
       "Process mapping",
@@ -114,7 +108,6 @@ export const capabilities: Capability[] = [
   },
   {
     title: "Business Transformation",
-    short: "transformation",
     desc: "Roadmaps that help organisations adopt new technology, data and ways of working.",
     tags: [
       "Digital roadmaps",
