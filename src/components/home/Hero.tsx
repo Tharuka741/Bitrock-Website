@@ -4,30 +4,6 @@ import { Arrow, ButtonLink } from "@/components/ui/ButtonLink";
 import { CornerMarks } from "@/components/ui/CornerMarks";
 import { ChevronDots } from "./ChevronDots";
 
-function ContourLines() {
-  return (
-    <svg
-      className="pointer-events-none absolute -bottom-[30%] -left-[6%] h-auto w-[62%] opacity-55"
-      viewBox="0 0 900 900"
-      fill="none"
-      stroke="#3A3834"
-      strokeWidth="1.2"
-      aria-hidden="true"
-    >
-      {Array.from({ length: 12 }, (_, i) => (
-        <ellipse
-          key={i}
-          cx={300 + i * 9}
-          cy={520 - i * 6}
-          rx={60 + i * 46}
-          ry={34 + i * 27}
-          transform={`rotate(${-12 + i * 2} 300 520)`}
-        />
-      ))}
-    </svg>
-  );
-}
-
 function Marquee() {
   // Two copies of the list, so translating by -50% loops seamlessly.
   const items = [0, 1].flatMap((copy) =>
@@ -53,7 +29,7 @@ function Marquee() {
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-ink text-paper">
+    <section id="top" data-bg="ink" className="relative overflow-x-clip text-paper">
       <div
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(#2A2926_1px,transparent_1px),linear-gradient(90deg,#2A2926_1px,transparent_1px)] bg-size-[72px_72px]"
         aria-hidden="true"
@@ -62,7 +38,6 @@ export function Hero() {
         className="pointer-events-none absolute -top-[20%] -right-[10%] aspect-square w-[70%] bg-[radial-gradient(closest-side,rgba(245,137,43,0.16),rgba(245,137,43,0)_70%)]"
         aria-hidden="true"
       />
-      <ContourLines />
 
       <header className="relative mx-auto flex max-w-[1320px] items-center justify-between gap-3 px-5 py-7 desk:gap-6 desk:px-10">
         <a href="#top" aria-label="Bitrock home" className="text-paper no-underline hover:text-paper">
@@ -111,6 +86,7 @@ export function Hero() {
 
         <div className="relative w-full max-w-[540px] min-w-[280px] desk:flex-[1_1_0]">
           <div
+            data-chevron
             className="relative aspect-square w-full"
             role="img"
             aria-label="Data points gathering into the Bitrock chevron"

@@ -20,9 +20,19 @@ npm run lint
 | `src/components/home/` | One component per homepage section |
 | `public/images/` | Stock placeholder photos (see `CREDITS.md`) |
 
-Client components (`"use client"`) are limited to the interactive pieces: `Capabilities` (accordion), `Coverage` (industry filter), `StatCounters` (odometer) and `Contact` (form state). Everything else renders on the server.
+Client components (`"use client"`) are limited to the interactive pieces: `Capabilities` (accordion), `Coverage` (industry filter), `StatCounters` (odometer), `Contact` (form state) and `LivingBackground` (canvas). Everything else renders on the server.
 
 Below 900px (`desk` breakpoint) layouts stack to one column.
+
+## Living background
+
+`src/components/background/` holds one fixed, transparent WebGL2 canvas behind the homepage content. It draws faint terrain contours and dust that breaks away from the hero chevron.
+
+- Section colours are CSS, not canvas. `[data-bg="ink|sand"]` sections paint a `::before` layer at `z-index: -20`, below the canvas (`-10`), so they scroll natively with no lag and keep hard edges. Paper sections use the body colour.
+- That layering needs ancestors of `[data-bg]` sections to avoid creating a stacking context: no `transform`, `opacity`, `filter`, `isolation` or `z-index` on `main`/`body`.
+- Particles are scroll-driven: each leaves the chevron at its own scroll depth and lands as its resting spot reaches mid-screen. Scrolling back up reassembles the chevron. `data-dust` marks where they settle more thickly, and `data-chevron` marks the illustration they break away from.
+- Performance: the canvas renders at up to 1.25× on desktop and 0.75× on phones (which also get a single noise octave and about 110 particles instead of 300). It runs at 30fps when the page is idle, pauses while the tab is hidden, and freezes into a still frame for `prefers-reduced-motion`. Without WebGL2 the page shows plain section colours.
+- Tuning constants are at the top of `engine.ts` (parallax, morph speed, idle fps) and in `shaders.ts` (line colours and alphas).
 
 ## Before launch
 

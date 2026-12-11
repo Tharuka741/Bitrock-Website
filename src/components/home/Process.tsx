@@ -6,7 +6,7 @@ import { StatCounters } from "./StatCounters";
 
 export function Process() {
   return (
-    <section id="approach" className="mx-auto max-w-[1320px] px-5 pt-[130px] pb-[120px] desk:px-10">
+    <section id="approach" data-bg="paper" className="mx-auto max-w-[1320px] px-5 pt-[130px] pb-[120px] desk:px-10">
       <SectionRule index="04" label="HOW WE WORK" aside={<span>FIVE STEPS · EVERY ENGAGEMENT</span>} />
 
       <div className="mt-12 mb-14 flex flex-col items-start justify-between gap-8 desk:flex-row desk:items-end">

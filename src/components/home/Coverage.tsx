@@ -10,7 +10,7 @@ export function Coverage() {
   const cur = industryDetails[selected];
 
   return (
-    <section id="coverage" className="mx-auto max-w-[1320px] px-5 pt-[130px] pb-[120px] desk:px-10">
+    <section id="coverage" data-bg="paper" className="mx-auto max-w-[1320px] px-5 pt-[130px] pb-[120px] desk:px-10">
       <SectionRule index="06" label="INDUSTRIES & REGIONS" aside={<span>9 INDUSTRIES · 4 REGIONS</span>} />
       <SectionHeading className="my-12">
         Where we

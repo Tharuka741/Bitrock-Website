@@ -6,7 +6,7 @@ import { Arrow, ButtonLink } from "@/components/ui/ButtonLink";
 
 export function Insights() {
   return (
-    <section id="insights" className="mx-auto max-w-[1320px] px-5 pt-[130px] pb-[120px] desk:px-10">
+    <section id="insights" data-bg="paper" className="mx-auto max-w-[1320px] px-5 pt-[130px] pb-[120px] desk:px-10">
       <SectionRule index="07" label="INSIGHTS" aside={<PlaceholderFlag>PLACEHOLDER ARTICLES</PlaceholderFlag>} />
       <div className="my-12 flex flex-col items-start justify-between gap-8 desk:flex-row desk:items-end">
         <SectionHeading>

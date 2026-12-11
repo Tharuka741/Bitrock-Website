@@ -12,7 +12,7 @@ export function Capabilities() {
   const [open, setOpen] = useState(0);
 
   return (
-    <section id="services" className="bg-sand py-[120px]">
+    <section id="services" data-bg="sand" className="relative py-[120px]">
       <div className="mx-auto max-w-[1320px] px-5 desk:px-10">
         <SectionRule index="02" label="CAPABILITIES" aside={<span>SIX CAPABILITIES · ONE DECISION CYCLE</span>} />
 

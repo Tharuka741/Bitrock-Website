@@ -212,3 +212,27 @@
     scroll-behavior: auto;
   }
 }
+
+/* ------------------------------------------------------------------
+   Section colours. Painted as a layer BEHIND the living-background canvas
+   (z -20 < canvas -10 < content), so they scroll natively with the page.
+   Paper sections need nothing: the body is paper.
+   ------------------------------------------------------------------ */
+[data-bg="ink"],
+[data-bg="sand"] {
+  position: relative;
+}
+[data-bg="ink"]::before,
+[data-bg="sand"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -20;
+  pointer-events: none;
+}
+[data-bg="ink"]::before {
+  background: var(--color-ink);
+}
+[data-bg="sand"]::before {
+  background: var(--color-sand);
+}

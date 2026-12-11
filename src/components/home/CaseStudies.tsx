@@ -6,7 +6,7 @@ import { Arrow, ButtonLink } from "@/components/ui/ButtonLink";
 
 export function CaseStudies() {
   return (
-    <section id="work" className="bg-sand py-[120px]">
+    <section id="work" data-bg="sand" className="relative py-[120px]">
       <div className="mx-auto max-w-[1320px] px-5 desk:px-10">
         <SectionRule
           index="05"

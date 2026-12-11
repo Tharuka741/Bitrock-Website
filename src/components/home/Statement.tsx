@@ -5,7 +5,7 @@ import { SectionRule } from "@/components/ui/SectionRule";
 export function Statement() {
   const words = statement.split(" ");
   return (
-    <section id="about" className="relative mx-auto max-w-[1320px] px-5 pt-[140px] pb-[120px] desk:px-10">
+    <section id="about" data-bg="paper" className="relative mx-auto max-w-[1320px] px-5 pt-[140px] pb-[120px] desk:px-10">
       <div className="mb-14">
         <SectionRule index="01" label="WHO WE ARE" aside={<span>EVIDENCE · INSIGHT · ACTION</span>} />
       </div>

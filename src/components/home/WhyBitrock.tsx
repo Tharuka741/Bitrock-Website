@@ -33,7 +33,7 @@ const icons: Record<(typeof problems)[number]["icon"], ReactNode> = {
 
 export function WhyBitrock() {
   return (
-    <section className="relative overflow-hidden bg-ink pt-[120px] pb-[130px] text-paper">
+    <section data-bg="ink" data-dust className="relative overflow-x-clip pt-[120px] pb-[130px] text-paper">
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(#3A3834_1px,transparent_1px)] bg-size-[24px_24px] opacity-50"
         aria-hidden="true"

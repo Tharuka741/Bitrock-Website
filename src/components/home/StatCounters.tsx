@@ -26,7 +26,7 @@ export function StatCounters() {
   }, []);
 
   return (
-    <div ref={ref} className="mt-8 grid grid-cols-1 gap-y-10 desk:grid-cols-4">
+    <div ref={ref} data-dust className="mt-8 grid grid-cols-1 gap-y-10 desk:grid-cols-4">
       {stats.map((s, si) => (
         <div key={s.tag} className={si === 0 ? "desk:pr-7" : "border-mist desk:border-l desk:px-7"}>
           <div
