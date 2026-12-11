@@ -36,7 +36,7 @@ Below 900px (`desk` breakpoint) layouts stack to one column.
 
 ## Before launch
 
-- **Logo**: `src/components/ui/Logo.tsx` is a placeholder wordmark. Put the official file in `public/brand/` and swap it in there.
+- **Logo**: real logos are in `public/logos/` and rendered by `src/components/ui/Logo.tsx`, which crops each 500×500 PNG to its artwork. Re-measure the crop if a file changes. The large footer logo is the type-set `Wordmark` in the same file; `public/logos/footer-logo.png` is currently unused.
 - **Proposal form**: UI only, so submissions are not sent anywhere. Wire `handleSubmit` in `src/components/home/Contact.tsx` to a Server Action or form service.
 - **Placeholder content**: stats, case studies, articles, `[YOUR EMAIL]` and social links in `src/content/home.ts`.
 - **Photos**: Unsplash placeholders in `public/images/`. Replace them with Bitrock imagery.

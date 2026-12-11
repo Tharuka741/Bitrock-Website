@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { contact, footerColumns, socials } from "@/content/home";
-import { Logo } from "@/components/ui/Logo";
+import { Logo, Wordmark } from "@/components/ui/Logo";
 
 const heading = "mb-2 font-display text-xl font-bold text-paper wdth-106";
 
@@ -13,7 +13,7 @@ export function SiteFooter() {
       <div className="relative mx-auto max-w-[1360px] overflow-hidden rounded-[20px] border border-mist/18 bg-ink-2/72 backdrop-blur-[14px]">
         <div className="grid grid-cols-1 gap-12 px-6 pt-14 desk:grid-cols-[1.6fr_repeat(3,minmax(0,1fr))] desk:px-[88px] desk:pt-[88px]">
           <div>
-            <Logo className="text-[32px] text-paper" />
+            <Logo className="h-[34px]" />
             <p className="mt-6 max-w-[380px] text-lg leading-[1.55] text-mist">
               Market research and corporate strategy for better business decisions. Based in Colombo, working across
               South Asia and beyond.
@@ -74,7 +74,7 @@ export function SiteFooter() {
         </div>
 
         <div className="@container overflow-hidden px-6 pt-2 desk:px-10" aria-hidden="true">
-          <Logo decorative className="-mb-[0.12em] block w-full justify-center text-[15cqw] text-paper opacity-20" />
+          <Wordmark className="-mb-[0.12em] flex w-full justify-center text-[15cqw] text-paper opacity-20" />
         </div>
       </div>
     </footer>

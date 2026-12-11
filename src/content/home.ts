@@ -210,8 +210,8 @@ export const steps = [
   },
   {
     n: "05",
-    title: "Implement & track",
-    body: "We support execution with KPIs, progress reviews and periodic updates.",
+    title: "Implement",
+    body: "We support execution with KPIs, progress reviews and periodic updates helping organisations stay on top.",
     image: "/images/step-implement.jpg",
   },
 ];
@@ -301,7 +301,7 @@ export const contact = {
   address: ["10 Raymond Road,", "Nugegoda, Sri Lanka"],
   phone: "+94 76 600 1064",
   phoneHref: "tel:+94766001064",
-  email: "[YOUR EMAIL]",
+  email: "info@thisisbitrock.com",
 };
 
 export const socials = [

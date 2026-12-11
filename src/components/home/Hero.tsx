@@ -41,7 +41,7 @@ export function Hero() {
 
       <header className="relative mx-auto flex max-w-[1320px] items-center justify-between gap-3 px-5 py-7 desk:gap-6 desk:px-10">
         <a href="#top" aria-label="Bitrock home" className="text-paper no-underline hover:text-paper">
-          <Logo decorative className="text-[22px] desk:text-[26px]" />
+          <Logo alt="" priority className="h-6 desk:h-7" />
         </a>
         <nav aria-label="Main" className="hidden gap-8 text-[15px] font-semibold desk:flex">
           {navLinks.map((l) => (
@@ -59,7 +59,7 @@ export function Hero() {
         <div className="w-full min-w-0 desk:flex-[1.6_1_0]">
           <div className="eyebrow inline-flex items-center gap-2.5 border border-ink-3 px-3.5 py-2 text-mist">
             <span className="block size-[7px] bg-orange" aria-hidden="true" />
-            MARKET RESEARCH &amp; CORPORATE STRATEGY · COLOMBO
+            MARKET RESEARCH &amp; CORPORATE STRATEGY
           </div>
           <h1 className="mt-7 font-display text-[clamp(44px,5.4vw,78px)] font-extrabold uppercase leading-[0.96] tracking-[-0.015em] wdth-118">
             Pushing
