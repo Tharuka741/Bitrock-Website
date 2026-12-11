@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Bitrock design tokens
+   ------------------------------------------------------------------ */
+@theme {
+  --color-ink: #1f1e1c;
+  --color-ink-2: #2a2926;
+  --color-ink-3: #3a3834;
+  --color-paper: #fbfaf7;
+  --color-sand: #f4f1ec;
+  --color-mist: #e9e5df;
+  --color-rule: #d9d4cc;
+  --color-stone: #a9a49c;
+  --color-slate: #6e6a64;
+  --color-orange: #f5892b;
+  --color-orange-deep: #ee7a14;
+  --color-amber: #ffc062;
+  --color-rust: #b25e14;
+  --color-peach: #fdeedf;
+
+  /* Design layouts collapse to one column at 900px. */
+  --breakpoint-desk: 56.25rem;
+
+  --animate-marquee: marquee 48s linear infinite;
+  --animate-scroll-cue: scroll-cue 1.8s ease-in-out infinite;
+  --animate-hover-float: hover-float 8s ease-in-out 3s infinite;
+  --animate-spin-slow: spin 180s linear infinite;
+}
+
+@theme inline {
+  --font-sans: "Avenir Next", Avenir, var(--font-nunito), sans-serif;
+  --font-display: var(--font-archivo), sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+/* Archivo's width axis: wdth-104 … wdth-125 */
+@utility wdth-* {
+  font-variation-settings: "wdth" --value(integer);
+}
+
+/* Mono label used for section rules, tags and metadata */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: var(--color-rust);
+  }
+  a:hover {
+    color: var(--color-ink);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Keyframes
+   ------------------------------------------------------------------ */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+@keyframes hover-float {
+  50% {
+    transform: translateY(-9px) rotate(-0.6deg);
+  }
+}
+@keyframes gather {
+  from {
+    transform: translate(var(--dx), var(--dy)) scale(0.3);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: var(--o);
+  }
+}
+@keyframes drift {
+  from {
+    translate: calc(var(--fx) * -1) calc(var(--fy) * -1);
+  }
+  to {
+    translate: var(--fx) var(--fy);
+  }
+}
+@keyframes twinkle {
+  50% {
+    opacity: calc(var(--o) * 0.55);
+  }
+}
+@keyframes reveal-word {
+  from {
+    color: #d6d1c9;
+  }
+  to {
+    color: var(--color-ink);
+  }
+}
+@keyframes blob {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(8%, -6%) scale(1.15);
+  }
+  100% {
+    transform: translate(-6%, 8%) scale(0.92);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Interaction patterns the design defines with hover/scroll CSS
+   ------------------------------------------------------------------ */
+@layer components {
+  .nav-link {
+    color: var(--color-mist);
+    text-decoration: none;
+  }
+  .nav-link:hover {
+    color: var(--color-orange);
+  }
+
+  /* Statement: words darken as they scroll into view */
+  .reveal-word {
+    animation: reveal-word linear both;
+    animation-timeline: view();
+  }
+
+  /* Benefit tiles flip on hover / focus */
+  .flip-tile .flip-back {
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .flip-tile .flip-front {
+    transition: opacity 0.35s;
+  }
+  .flip-tile:hover .flip-back,
+  .flip-tile:focus .flip-back {
+    opacity: 1;
+  }
+  .flip-tile:hover .flip-front,
+  .flip-tile:focus .flip-front {
+    opacity: 0;
+  }
+
+  /* Process panels widen on hover (desktop only) */
+  @media (width >= 56.25rem) {
+    .grow-panel {
+      transition: flex-grow 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .grow-panel:hover {
+      flex-grow: 2.2;
+    }
+  }
+
+  /* Case study list rows */
+  .case-row {
+    transition:
+      background 0.25s,
+      padding 0.25s;
+  }
+  .case-row:hover {
+    background: var(--color-sand);
+    padding-left: 16px;
+  }
+
+  /* Odometer digits */
+  .odo {
+    display: inline-block;
+    height: 1em;
+    overflow: hidden;
+    vertical-align: bottom;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
