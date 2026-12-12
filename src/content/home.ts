@@ -2,10 +2,10 @@
 // replaced with real Bitrock content before launch.
 
 export const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Case Studies", href: "#work" },
-  { label: "Solutions", href: "#services" },
-  { label: "Insights", href: "#insights" },
+  { label: "About", href: "/about" },
+  { label: "Case Studies", href: "/#work" },
+  { label: "Solutions", href: "/#services" },
+  { label: "Insights", href: "/#insights" },
 ];
 
 export const industries = [
@@ -270,21 +270,21 @@ export const footerColumns = [
   {
     title: "Solutions",
     links: [
-      { label: "Market Research", href: "#services" },
-      { label: "Data & Analytics", href: "#services" },
-      { label: "Corporate Strategy", href: "#services" },
-      { label: "Growth & GTM", href: "#services" },
-      { label: "Operations", href: "#services" },
-      { label: "Transformation", href: "#services" },
+      { label: "Market Research", href: "/#services" },
+      { label: "Data & Analytics", href: "/#services" },
+      { label: "Corporate Strategy", href: "/#services" },
+      { label: "Growth & GTM", href: "/#services" },
+      { label: "Operations", href: "/#services" },
+      { label: "Transformation", href: "/#services" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "About", href: "#about" },
-      { label: "Case Studies", href: "#work" },
-      { label: "Solutions", href: "#services" },
-      { label: "Insights", href: "#insights" },
+      { label: "About", href: "/about" },
+      { label: "Case Studies", href: "/#work" },
+      { label: "Solutions", href: "/#services" },
+      { label: "Insights", href: "/#insights" },
       { label: "Contact", href: "#contact" },
     ],
   },

@@ -1,0 +1,93 @@
+@AGENTS.md
+
+# Bitrock website: working context
+
+Running notes for Claude on what has been built, what was decided and why, and what's open. Keep this up to date as work happens. README.md is the public intro for the repo, so keep it short and put working detail here.
+
+## Working agreements
+
+- Ask before any major decision (new libraries, structural changes, design changes beyond what was asked) and plan it together first.
+- Don't commit unless asked. The folder isn't a git repo yet.
+- Match the design. When a requested change conflicts with something in the design (for example a line count or a layout), say so instead of quietly trading one off against the other.
+- Check visual changes in a real browser (screenshots at 1440px, about 1280px and phone width) before reporting them as done. Run `npm run build` and `npm run lint`. Use `npm run build` to type-check: `tsc` alone fails on the generated `LayoutProps` types.
+
+## Source design
+
+The homepage implements the claude.ai design artifact `52c4c72a-8821-47d3-95be-3d78881cfb83` (design canvas `project/Main.dc.html`, "Bitrock Website Homepage").
+
+Decisions made at the start:
+- Tailwind CSS v4 with tokens in `@theme` (`src/app/globals.css`), plus a custom `desk` breakpoint at 900px (`desk:` and `max-desk:`).
+- Fonts through `next/font`: Archivo with the `wdth` axis (`wdth-*` utilities), Nunito Sans, JetBrains Mono.
+- All copy lives in `src/content/home.ts`.
+- Proposal form is UI only for now.
+- Photos are Unsplash placeholders (`public/images/CREDITS.md`).
+
+## Logos
+
+- `public/logos/main-logo.png`: header logo and small footer logo. The PNG is 500×500 with transparent padding. `src/components/ui/Logo.tsx` crops it to the artwork, so if the file changes, re-measure the crop.
+- The large decorative footer logo is the type-set `Wordmark` (Archivo plus the SVG chevron) in `Logo.tsx`, at 20% opacity. The user tried `public/logos/footer-logo.png` (the version with the tagline) there and preferred the wordmark. That file is unused.
+
+## Content changes
+
+- How we work, step 05: the title is just "Implement" and the body is "We support execution with KPIs, progress reviews and periodic updates helping organisations stay on top." It must fit on 4 lines, like the other steps.
+
+## About page (`/about`)
+
+Built in Next.js directly. The hero, Who we are and section 03 follow mockups the user supplied (concept and copy); section backgrounds stay as built.
+
+- Hero (ink): breadcrumb (Home / About), "We turn evidence into direction." with "direction" highlighted, intro copy, and a tall photo on the right with two crop marks and a "NUGEGODA · COLOMBO · 6.87° N" tag.
+- 01 Who we are (paper): heading "We help businesses decide with confidence and plan with clarity.", three paragraphs (the third covers Bitrock as the project and insights arm of Lyceum Global Holdings), then a scrolling photo strip (`PhotoStrip.tsx`): wide, portrait, wide, portrait, with captions. It runs to both edges of the window, so at rest the third photo is cut off at the right edge, and arrow buttons step one photo at a time (trackpad and touch scrolling work too). Photos line up with the content column at rest and at each snap point.
+- 02 Vision & Mission (ink): dark and orange panels. Vision: "To be the most trusted partner for evidence-led decisions in South Asia and the markets beyond." Mission is confirmed by the user.
+- 03 What we stand for (sand): "How we work with you." with four numbered rows: Confidentiality and integrity, Evidence first, Decision-focused, Actionable.
+- 04 Stats (paper): reuses `StatCounters` and the homepage `stats`. Then 05 the homepage's Request a proposal section, then the footer.
+- All copy is in `src/content/about.ts` and comes from the user (mockups and confirmed vision/mission). All four About photos are reused homepage placeholders.
+- Section components are in `src/components/about/`.
+- The header is now a shared `SiteHeader` (`src/components/home/SiteHeader.tsx`), used by both pages' heroes. Nav and footer links are routes or `/#section` links via `next/link`, so they work from any page. "Request a proposal" stays `#contact`, which exists on both pages.
+- `Contact` takes an `index` prop for its section number (08 on the homepage, 05 on About).
+- The living background runs on `/about` too. The engine only draws particles when the page has a `[data-chevron]`, so About gets the contours only.
+
+## Interactions
+
+- **Capability tiles** (`Capabilities.tsx`, `.cap-*` in `globals.css`):
+  - Every tile stays mounted and animates `flex-grow` (4.2 when open, 1 when closed), so the opening and closing tiles resize together. The old version swapped elements and felt abrupt.
+  - Details fade in once the tile is mostly open. They're laid out at the final open width (`--cap-open-w`), so they never reflow mid-animation. If the row's gaps, padding, borders or flex shares change, update that `calc()`.
+  - The title shrinks to fit with `min(34px, 8.6cqi)`. "TRANSFORMATION" used to clip at fixed 34px below about 1500px wide.
+  - Hover opens a tile after a 110ms delay; click and keyboard focus open it at once.
+  - There are no "Explore" links inside the tiles. The orange tile is the only call to action.
+- **How we work photos** (`.step-img`):
+  - Black and white by default. The hovered panel's photo returns to colour with a 4% zoom. This only applies under `(hover: hover)`, so touch screens keep the colour.
+  - Panels stay equal width. The design's widen-on-hover had never worked because of a CSS conflict. Once fixed, it rewrapped the other panels' text and knocked the big numbers out of line, so it was dropped. Offer it to the user again only with a fix for that.
+  - Step text is white and semibold. Bold (700) pushes step 05 past 4 lines at 1440px. At about 1280px, step 05 runs to 5 lines.
+- **Tailwind gotcha**: component classes are in `@layer components`, which utilities override. Don't set the same property as a utility (for example `flex-[1_1_0]`) on an element whose component class changes it on hover.
+
+## Living background
+
+The user specified four layers. Layers 1–3 are done; layer 4 is next. The brief: "avoid making it too flashy, balance performance, readability and interactivity."
+
+Guardrails:
+- Text always wins.
+- One engine for the whole effect.
+- Pause when the tab is hidden.
+- Lighter on phones.
+- Reduced motion freezes the animation.
+- No new colours or gradients.
+- No chevrons beyond the hero.
+
+Code is in `src/components/background/`: `LivingBackground.tsx` (canvas), `engine.ts` and `shaders.ts`. It's plain WebGL2 with no libraries; the user chose that.
+
+- **Layer 1, terrain contours.** Simplex-noise contour lines drift with scroll. Lines are Sand `#E9E5DF` on light sections and Charcoal `#3A3834` on dark ones, with faint orange only where two fields cross.
+- **Layer 2, particles.** Particles break away from the hero chevron and settle further down the page. The movement is driven by scroll, not time: each particle leaves at its own scroll depth and lands as its resting spot reaches mid-screen, and scrolling back up reassembles the chevron. The user asked for this explicitly. `data-chevron` marks the source and `data-dust` marks where more particles settle (stats, Why Bitrock). The dot layout is shared with the SVG through `src/lib/chevron.ts`.
+- **Layer 3, section colours.** These are CSS, not canvas. `[data-bg="ink|sand"]` sections paint a `::before` at `z-index: -20`, under the transparent canvas at `-10`. That keeps borders solid and lag-free when scrolling. Ancestors of those sections must not create a stacking context: no `transform`, `opacity`, `filter`, `isolation` or `z-index` on `main` or `body`.
+- **Performance.** Render scale is up to 1.25× on desktop and 0.75× on phones. Phones also get one noise octave and 90 particles instead of 220. The canvas runs at 30fps when idle and at full rate while scrolling. Reduced motion shows a frozen frame, and the page falls back to plain colours without WebGL2.
+- **Tuning.** Constants are at the top of `engine.ts` (parallax, morph speed, idle fps) and in `shaders.ts` (alphas and line widths).
+- **Feedback history.**
+  - The first pass was too strong and hurt readability, and the dark/light borders glitched while scrolling. The alphas and motion were toned down, and the colours moved to CSS.
+  - The user then asked for solid section borders with no fade.
+  - The user then asked for the particles to be scroll-driven.
+
+## Open items
+
+- **Layer 4** (next): cursor glow on dark sections, image parallax, living grain. Keep it as restrained as layers 1–3. Interaction with the grayscale step photos needs thought.
+- **"1 Issue" badge** in the Next.js dev overlay on the user's dev server. It couldn't be reproduced headless. It's waiting on the user to click the badge and share the message (possibly a browser extension causing a hydration warning).
+- About page photos are reused homepage placeholders and need real Bitrock photography.
+- Before launch: wire up the proposal form, replace the placeholder stats, case studies, articles, `[YOUR EMAIL]` and social links, and replace the photos.

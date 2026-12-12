@@ -135,6 +135,8 @@ export function createEngine(canvas: HTMLCanvasElement): Engine | null {
   // ------------------------------------------------------------------- layout
   const bands = new Float32Array(MAX_BANDS * 2);
   let bandCount = 0;
+  // Pages without a [data-chevron] (e.g. /about) get the contours only.
+  let hasChevron = false;
 
   function measure() {
     const sy = window.scrollY;
@@ -155,6 +157,7 @@ export function createEngine(canvas: HTMLCanvasElement): Engine | null {
     const zones = Array.from(document.querySelectorAll("[data-dust]")).map((el) => pageRect(el, sy));
     const chevronEl = document.querySelector("[data-chevron]");
     const chev = chevronEl ? pageRect(chevronEl, sy) : null;
+    hasChevron = chev !== null;
     const width = document.documentElement.clientWidth;
     const viewH = window.innerHeight;
     // Wanderers settle anywhere below the hero, never back on top of it.
@@ -239,7 +242,7 @@ export function createEngine(canvas: HTMLCanvasElement): Engine | null {
     g.bindVertexArray(emptyVao);
     g.drawArrays(g.TRIANGLES, 0, 3);
 
-    if (!reduced) {
+    if (!reduced && hasChevron) {
       g.useProgram(particleProg);
       g.uniform2f(P.view, cssW, cssH);
       g.uniform1f(P.scroll, scrollY);

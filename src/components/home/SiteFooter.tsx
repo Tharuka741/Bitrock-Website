@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { contact, footerColumns, socials } from "@/content/home";
 import { Logo, Wordmark } from "@/components/ui/Logo";
 
@@ -36,9 +37,9 @@ export function SiteFooter() {
             <nav key={col.title} aria-label={col.title} className="flex flex-col gap-3 text-base">
               <div className={heading}>{col.title}</div>
               {col.links.map((l) => (
-                <a key={l.label} href={l.href} className="nav-link">
+                <Link key={l.label} href={l.href} className="nav-link">
                   {l.label}
-                </a>
+                </Link>
               ))}
             </nav>
           ))}

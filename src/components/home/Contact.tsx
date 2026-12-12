@@ -32,7 +32,8 @@ function Backdrop() {
   );
 }
 
-export function Contact() {
+/** `index` is the section number shown in the eyebrow, which differs per page. */
+export function Contact({ index = "08" }: { index?: string }) {
   const [sent, setSent] = useState(false);
 
   // UI only for now: no data leaves the browser. Wire this to a Server
@@ -50,7 +51,7 @@ export function Contact() {
       <Backdrop />
       <div className="relative mx-auto flex max-w-[1320px] flex-col items-start gap-16 px-5 desk:flex-row desk:px-10">
         <div className="min-w-0 desk:flex-[1_1_0]">
-          <div className="eyebrow">08 — REQUEST A PROPOSAL</div>
+          <div className="eyebrow">{index} — REQUEST A PROPOSAL</div>
           <h2 className="mt-6 font-display text-[clamp(44px,6vw,92px)] leading-[0.95] font-extrabold tracking-[-0.015em] uppercase wdth-118">
             Let&apos;s plan your next move.
           </h2>

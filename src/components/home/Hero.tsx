@@ -1,6 +1,6 @@
-import { navLinks, industries } from "@/content/home";
-import { Logo } from "@/components/ui/Logo";
+import { industries } from "@/content/home";
 import { Arrow, ButtonLink } from "@/components/ui/ButtonLink";
+import { SiteHeader } from "./SiteHeader";
 import { CornerMarks } from "@/components/ui/CornerMarks";
 import { ChevronDots } from "./ChevronDots";
 
@@ -39,21 +39,7 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      <header className="relative mx-auto flex max-w-[1320px] items-center justify-between gap-3 px-5 py-7 desk:gap-6 desk:px-10">
-        <a href="#top" aria-label="Bitrock home" className="text-paper no-underline hover:text-paper">
-          <Logo alt="" priority className="h-6 desk:h-7" />
-        </a>
-        <nav aria-label="Main" className="hidden gap-8 text-[15px] font-semibold desk:flex">
-          {navLinks.map((l) => (
-            <a key={l.href} href={l.href} className="nav-link">
-              {l.label}
-            </a>
-          ))}
-        </nav>
-        <ButtonLink href="#contact" size="sm" className="max-desk:px-4 max-desk:text-sm">
-          Request a proposal <Arrow />
-        </ButtonLink>
-      </header>
+      <SiteHeader />
 
       <div className="relative mx-auto flex max-w-[1320px] flex-col items-center gap-12 px-5 pt-[72px] pb-14 desk:flex-row desk:px-10">
         <div className="w-full min-w-0 desk:flex-[1.6_1_0]">
