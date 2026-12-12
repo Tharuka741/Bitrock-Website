@@ -1,8 +1,12 @@
 import Image from "next/image";
-import { articles } from "@/content/home";
+import Link from "next/link";
+import { articles } from "@/content/insights";
 import { PlaceholderFlag, SectionRule } from "@/components/ui/SectionRule";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Arrow, ButtonLink } from "@/components/ui/ButtonLink";
+
+// The three latest articles.
+const latest = articles.slice(0, 3);
 
 export function Insights() {
   return (
@@ -14,14 +18,18 @@ export function Insights() {
           <br />
           the field.
         </SectionHeading>
-        <ButtonLink href="#insights" variant="underline">
+        <ButtonLink href="/insights" variant="underline">
           All insights <Arrow />
         </ButtonLink>
       </div>
 
       <div className="grid grid-cols-1 gap-8 desk:grid-cols-3">
-        {articles.map((a) => (
-          <a key={a.title} href="#insights" className="group flex flex-col gap-4 text-ink no-underline hover:text-ink">
+        {latest.map((a) => (
+          <Link
+            key={a.slug}
+            href={`/insights/${a.slug}`}
+            className="group flex flex-col gap-4 text-ink no-underline hover:text-ink"
+          >
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-mist">
               <Image
                 src={a.image}
@@ -32,11 +40,11 @@ export function Insights() {
               />
             </div>
             <div className="eyebrow flex gap-4 text-slate">
-              <span className="text-rust">{a.kind}</span>
-              <span>{a.read}</span>
+              <span className="text-rust">{a.kind.toUpperCase()}</span>
+              <span>{a.read} MIN</span>
             </div>
             <h3 className="font-display text-2xl leading-[1.2] font-bold wdth-104">{a.title}</h3>
-          </a>
+          </Link>
         ))}
       </div>
     </section>

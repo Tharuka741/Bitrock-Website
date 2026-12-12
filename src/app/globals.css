@@ -171,18 +171,77 @@
     opacity: 0;
   }
 
-  /* Process photos: black and white until their panel is hovered, with a
-     slow, slight zoom. Only where a pointer can hover; touch screens keep
-     the colour. */
+  /* How we work photos: black and white until their container
+     (.photo-group) is hovered or focused, with a slow, slight zoom. Only
+     where a pointer can hover; touch screens keep the colour. */
   @media (hover: hover) {
-    .step-img {
+    .photo-bw {
       filter: grayscale(1);
       transition:
         filter 0.6s ease,
         transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
-    .step-panel:hover .step-img {
+    .photo-group:hover .photo-bw,
+    .photo-group:focus-visible .photo-bw {
       filter: grayscale(0);
+      transform: scale(1.04);
+    }
+  }
+
+  /* Corner crop marks that frame a whole case when its .photo-group is
+     hovered or focused: they fade in and close in from slightly further out. */
+  .hover-corner {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border: 0 solid var(--color-ink);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.3s ease,
+      translate 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .hover-corner[data-c="tl"] {
+    top: -16px;
+    left: -16px;
+    border-top-width: 2px;
+    border-left-width: 2px;
+    translate: -8px -8px;
+  }
+  .hover-corner[data-c="tr"] {
+    top: -16px;
+    right: -16px;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    translate: 8px -8px;
+  }
+  .hover-corner[data-c="bl"] {
+    bottom: -16px;
+    left: -16px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    translate: -8px 8px;
+  }
+  .hover-corner[data-c="br"] {
+    bottom: -16px;
+    right: -16px;
+    border-bottom-width: 2px;
+    border-right-width: 2px;
+    translate: 8px 8px;
+  }
+  .photo-group:hover .hover-corner,
+  .photo-group:focus-visible .hover-corner {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* Same slow zoom, colour throughout (case study photos). */
+  .photo-zoom {
+    transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @media (hover: hover) {
+    .photo-group:hover .photo-zoom,
+    .photo-group:focus-visible .photo-zoom {
       transform: scale(1.04);
     }
   }

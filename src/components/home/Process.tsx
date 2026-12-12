@@ -25,9 +25,9 @@ export function Process() {
         {steps.map((s) => (
           <li
             key={s.n}
-            className="step-panel relative min-h-[300px] min-w-0 flex-[1_1_0] overflow-hidden bg-ink-3 text-paper"
+            className="photo-group relative min-h-[300px] min-w-0 flex-[1_1_0] overflow-hidden bg-ink-3 text-paper"
           >
-            <Image src={s.image} alt="" fill sizes="(min-width: 900px) 40vw, 100vw" className="step-img object-cover" />
+            <Image src={s.image} alt="" fill sizes="(min-width: 900px) 40vw, 100vw" className="photo-bw object-cover" />
             <div className="absolute inset-0 bg-ink/55" />
             <div className="absolute inset-0 flex flex-col justify-between p-7">
               <span className="eyebrow font-bold text-paper">STEP {s.n}</span>

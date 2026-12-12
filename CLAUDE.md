@@ -46,6 +46,29 @@ Built in Next.js directly. The hero, Who we are and section 03 follow mockups th
 - `Contact` takes an `index` prop for its section number (08 on the homepage, 05 on About).
 - The living background runs on `/about` too. The engine only draws particles when the page has a `[data-chevron]`, so About gets the contours only.
 
+## Case studies page (`/case-studies`)
+
+The index of all case studies. The individual case study page (`/case-studies/[slug]`) is designed next; until it exists, card links 404 and their prefetches log 404s in the console.
+
+- Data: `src/content/case-studies.ts`, **dummy** (invented clients, figures and photos), shared with the homepage section, which shows the featured case plus the next five. Each entry has a slug, industry, short tag, region, year, client, title, the decision it answered, service, a headline metric and an image.
+- Hero (ink): breadcrumb, "Decisions, backed by evidence." and a short intro. No stats: the user doesn't want the number of case studies emphasised anywhere (no counts on filters either).
+- 01 Case studies (paper, one section in `CaseGrid.tsx`): no section heading (the user removed it because the hero already has the main title), straight into industry filter buttons (one swipeable row on phones), then the featured case as a full-width landscape photo with title, decision and result in a row beneath, then the rest two per row. The cases are open layouts with no boxes or borders: a large photo, industry and service, the title, the decision, a divider, then a big orange result. There's no year. Filtering by an industry drops the big featured treatment and shows every match, featured included, in the two-column grid.
+- 02 Request a proposal (`Contact index="02"`), then the footer.
+- All case photos stay in colour (user's request). On hover: a slow zoom (`.photo-zoom`), four ink corner marks that fade in and close in around the whole case, photo and text together (`.hover-corner`, the site's usual crop-mark frame), an orange arrow badge and an orange title.
+- Dummy data has nine cases, so the featured case plus eight more fill even rows.
+- Nav, footer and the homepage's "All case studies" link point to `/case-studies`.
+- The hover arrow and corner frame live in `src/components/ui/HoverMarks.tsx`, shared with the insights page.
+
+## Insights page (`/insights`)
+
+The article index. The user chose listing only for now; the single article page (`/insights/[slug]`) comes later, so card links 404 until then.
+
+- Data: `src/content/insights.ts`, **dummy** (ten invented articles reusing placeholder photos), kept newest first. The first entry is the lead article. Each has a slug, kind (Essay, Brief, Industry note, Guide), read time in minutes, ISO date, title, summary and image. `formatDate` gives "26 NOV 2026" with fixed three-letter months (en-GB's "SEPT" was avoided on purpose). The homepage Insights section shows the three latest from the same list.
+- Hero (ink): breadcrumb, "Notes from the field." with "field" highlighted, and a short intro.
+- 01 Articles (paper, `ArticleGrid.tsx`): filter buttons by type (Essays, Briefs, Industry notes, Guides; no counts), then the latest article as a lead (large photo beside type, read time, title, summary, date and "Read article"), then the rest three per row (two on tablets, one on phones). Cards are open like the case studies: photo, type and read time, title, a three-line summary, a divider and the date. Same hover as case studies (zoom, corner frame around the whole card, arrow, orange title). Filtering drops the lead treatment and shows every match in the grid.
+- 02 Request a proposal (`Contact index="02"`), then the footer.
+- Nav, footer and the homepage's "All insights" link point to `/insights`.
+
 ## Interactions
 
 - **Capability tiles** (`Capabilities.tsx`, `.cap-*` in `globals.css`):
@@ -54,7 +77,7 @@ Built in Next.js directly. The hero, Who we are and section 03 follow mockups th
   - The title shrinks to fit with `min(34px, 8.6cqi)`. "TRANSFORMATION" used to clip at fixed 34px below about 1500px wide.
   - Hover opens a tile after a 110ms delay; click and keyboard focus open it at once.
   - There are no "Explore" links inside the tiles. The orange tile is the only call to action.
-- **How we work photos** (`.step-img`):
+- **How we work photos** (`.photo-bw` inside `.photo-group`):
   - Black and white by default. The hovered panel's photo returns to colour with a 4% zoom. This only applies under `(hover: hover)`, so touch screens keep the colour.
   - Panels stay equal width. The design's widen-on-hover had never worked because of a CSS conflict. Once fixed, it rewrapped the other panels' text and knocked the big numbers out of line, so it was dropped. Offer it to the user again only with a fix for that.
   - Step text is white and semibold. Bold (700) pushes step 05 past 4 lines at 1440px. At about 1280px, step 05 runs to 5 lines.
@@ -90,4 +113,6 @@ Code is in `src/components/background/`: `LivingBackground.tsx` (canvas), `engin
 - **Layer 4** (next): cursor glow on dark sections, image parallax, living grain. Keep it as restrained as layers 1–3. Interaction with the grayscale step photos needs thought.
 - **"1 Issue" badge** in the Next.js dev overlay on the user's dev server. It couldn't be reproduced headless. It's waiting on the user to click the badge and share the message (possibly a browser extension causing a hydration warning).
 - About page photos are reused homepage placeholders and need real Bitrock photography.
+- Case studies are dummy data; the individual case study page is next.
+- Articles are dummy data; the single article page (`/insights/[slug]`) is still to design.
 - Before launch: wire up the proposal form, replace the placeholder stats, case studies, articles, `[YOUR EMAIL]` and social links, and replace the photos.

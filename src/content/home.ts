@@ -3,9 +3,9 @@
 
 export const navLinks = [
   { label: "About", href: "/about" },
-  { label: "Case Studies", href: "/#work" },
+  { label: "Case Studies", href: "/case-studies" },
   { label: "Solutions", href: "/#services" },
-  { label: "Insights", href: "/#insights" },
+  { label: "Insights", href: "/insights" },
 ];
 
 export const industries = [
@@ -223,23 +223,6 @@ export const engagementModels = [
   { title: "On-demand briefs", body: "Fast answers to focused questions." },
 ];
 
-// DUMMY CASE STUDIES: replace before launch.
-export const featuredCase = {
-  meta: "FEATURED · F&B · 2026",
-  metric: "[00%]",
-  metricLabel: "[Result metric — placeholder]",
-  title: "[Placeholder] Feasibility study and market entry plan for a new café format",
-  image: "/images/case-featured.jpg",
-};
-
-export const caseStudies = [
-  { sector: "EDUCATION", year: "2026", title: "[Placeholder] Student and parent study across a school network", type: "Customer & stakeholder study" },
-  { sector: "RETAIL", year: "2025", title: "[Placeholder] Time and motion study for a quick-service outlet", type: "Operational efficiency review" },
-  { sector: "ENERGY", year: "2025", title: "[Placeholder] Market assessment for a solar energy provider", type: "Market assessment report" },
-  { sector: "INVESTORS", year: "2025", title: "[Placeholder] Commercial due diligence on a regional target", type: "Commercial due diligence" },
-  { sector: "GCC", year: "2024", title: "[Placeholder] Market entry and GTM plan for the Middle East", type: "Market entry & GTM plan" },
-];
-
 export const industryDetails = [
   { name: "Education & EdTech", q: "Where is demand for our programmes heading, and who are we really competing with?", asks: ["Student & parent studies", "Market sizing", "Feasibility for new campuses"] },
   { name: "Food & Beverage", q: "Will a new outlet or format pay back in this location?", asks: ["Feasibility studies", "Time & motion studies", "Consumer research"] },
@@ -259,13 +242,6 @@ export const regions = [
   { name: "The Americas" },
 ];
 
-// PLACEHOLDER ARTICLES
-export const articles = [
-  { kind: "ESSAY", read: "8 MIN", title: "[Placeholder] What feasibility studies get wrong about demand", image: "/images/article-1.jpg" },
-  { kind: "BRIEF", read: "4 MIN", title: "[Placeholder] Sizing a market in a week: TAM, SAM and SOM in practice", image: "/images/article-2.jpg" },
-  { kind: "INDUSTRY NOTE", read: "6 MIN", title: "[Placeholder] Five signals reshaping education in South Asia", image: "/images/article-3.jpg" },
-];
-
 export const footerColumns = [
   {
     title: "Solutions",
@@ -282,9 +258,9 @@ export const footerColumns = [
     title: "Company",
     links: [
       { label: "About", href: "/about" },
-      { label: "Case Studies", href: "/#work" },
+      { label: "Case Studies", href: "/case-studies" },
       { label: "Solutions", href: "/#services" },
-      { label: "Insights", href: "/#insights" },
+      { label: "Insights", href: "/insights" },
       { label: "Contact", href: "#contact" },
     ],
   },
