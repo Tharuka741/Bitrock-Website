@@ -40,7 +40,7 @@ export function CaseStudiesHero() {
             <br />
             <span className="bg-orange px-[0.1em] text-ink [box-decoration-break:clone]">evidence</span>.
           </h1>
-          <p className="m-0 max-w-[440px] text-xl leading-normal text-mist desk:mb-2">
+          <p className="m-0 max-w-[440px] text-xl leading-normal text-mist max-desk:min-h-[4lh] desk:mb-2">
             A selection of research, analytics and strategy engagements. Each one started with a real decision and
             ended with a plan.
           </p>

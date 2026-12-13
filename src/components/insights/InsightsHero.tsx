@@ -40,7 +40,7 @@ export function InsightsHero() {
             <br />
             <span className="bg-orange px-[0.1em] text-ink [box-decoration-break:clone]">field</span>.
           </h1>
-          <p className="m-0 max-w-[440px] text-xl leading-normal text-mist desk:mb-2">
+          <p className="m-0 max-w-[440px] text-xl leading-normal text-mist max-desk:min-h-[4lh] desk:mb-2">
             Essays, briefs and industry notes from our research, analytics and strategy work across South Asia and
             beyond.
           </p>

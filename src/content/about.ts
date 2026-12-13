@@ -14,7 +14,7 @@ export const whoWeAre = {
   body: [
     "We help multinationals, enterprises and growing businesses understand their markets, make better decisions and turn those decisions into clear strategic plans.",
     "We pair rigorous research and data analytics with practical strategy work, so every engagement moves from evidence to insight to action, ending in a plan the leadership team can execute.",
-    "Bitrock is also the project and insights arm of Lyceum Global Holdings (LGH). We lead market research, feasibility studies and strategic projects for the group's companies, and bring that hands-on experience of building and growing businesses to every client we work with.",
+    "Bitrock is also the project and insights arm of Lyceum Global Holdings. We lead market research, feasibility studies and strategic projects for the group's companies, and bring that hands-on experience of building and growing businesses to every client we work with.",
   ],
   // Shown in order as a scrolling strip: wide, portrait, wide, portrait.
   photos: [
