@@ -16,7 +16,7 @@ function FrameMarks() {
 
 export function AboutHero() {
   return (
-    <section id="top" data-bg="ink" className="relative overflow-x-clip text-paper">
+    <section id="top" data-bg="ink" className="hero-fill relative overflow-x-clip text-paper">
       <div
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(#2A2926_1px,transparent_1px),linear-gradient(90deg,#2A2926_1px,transparent_1px)] bg-size-[72px_72px]"
         aria-hidden="true"
@@ -28,7 +28,7 @@ export function AboutHero() {
 
       <SiteHeader />
 
-      <div className="relative mx-auto flex max-w-[1320px] flex-col gap-16 px-5 pt-14 pb-24 desk:flex-row desk:items-center desk:gap-12 desk:px-10 desk:pt-10 desk:pb-28">
+      <div className="relative mx-auto flex w-full max-w-[1320px] flex-col gap-16 px-5 pt-14 pb-24 desk:my-auto desk:flex-row desk:items-center desk:gap-12 desk:px-10 desk:pt-10 desk:pb-28">
         <div className="min-w-0 desk:flex-[1.35_1_0]">
           <nav aria-label="Breadcrumb" className="eyebrow">
             <ol className="m-0 flex list-none gap-2.5 p-0">

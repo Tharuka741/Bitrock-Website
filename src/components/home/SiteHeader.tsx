@@ -6,7 +6,7 @@ import { Arrow, ButtonLink } from "@/components/ui/ButtonLink";
 /** Top bar shared by every page. Sits inside each page's dark hero. */
 export function SiteHeader() {
   return (
-    <header className="relative mx-auto flex max-w-[1320px] items-center justify-between gap-3 px-5 py-7 desk:gap-6 desk:px-10">
+    <header className="relative mx-auto flex w-full max-w-[1320px] items-center justify-between gap-3 px-5 py-7 desk:gap-6 desk:px-10">
       <Link href="/" aria-label="Bitrock home" className="text-paper no-underline hover:text-paper">
         <Logo alt="" priority className="h-6 desk:h-7" />
       </Link>

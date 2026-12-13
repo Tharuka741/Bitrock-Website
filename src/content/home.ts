@@ -4,7 +4,7 @@
 export const navLinks = [
   { label: "About", href: "/about" },
   { label: "Case Studies", href: "/case-studies" },
-  { label: "Solutions", href: "/#services" },
+  { label: "Solutions", href: "/solutions" },
   { label: "Insights", href: "/insights" },
 ];
 
@@ -246,12 +246,12 @@ export const footerColumns = [
   {
     title: "Solutions",
     links: [
-      { label: "Market Research", href: "/#services" },
-      { label: "Data & Analytics", href: "/#services" },
-      { label: "Corporate Strategy", href: "/#services" },
-      { label: "Growth & GTM", href: "/#services" },
-      { label: "Operations", href: "/#services" },
-      { label: "Transformation", href: "/#services" },
+      { label: "Market Research", href: "/solutions#market-research" },
+      { label: "Data & Analytics", href: "/solutions#data-analytics" },
+      { label: "Corporate Strategy", href: "/solutions#corporate-strategy" },
+      { label: "Growth & GTM", href: "/solutions#growth-go-to-market" },
+      { label: "Operations", href: "/solutions#operations-optimisation" },
+      { label: "Transformation", href: "/solutions#business-transformation" },
     ],
   },
   {
@@ -259,7 +259,7 @@ export const footerColumns = [
     links: [
       { label: "About", href: "/about" },
       { label: "Case Studies", href: "/case-studies" },
-      { label: "Solutions", href: "/#services" },
+      { label: "Solutions", href: "/solutions" },
       { label: "Insights", href: "/insights" },
       { label: "Contact", href: "#contact" },
     ],

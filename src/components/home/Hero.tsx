@@ -29,7 +29,7 @@ function Marquee() {
 
 export function Hero() {
   return (
-    <section id="top" data-bg="ink" className="relative overflow-x-clip text-paper">
+    <section id="top" data-bg="ink" className="hero-fill relative overflow-x-clip text-paper">
       <div
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(#2A2926_1px,transparent_1px),linear-gradient(90deg,#2A2926_1px,transparent_1px)] bg-size-[72px_72px]"
         aria-hidden="true"
@@ -41,7 +41,7 @@ export function Hero() {
 
       <SiteHeader />
 
-      <div className="relative mx-auto flex max-w-[1320px] flex-col items-center gap-12 px-5 pt-[72px] pb-14 desk:flex-row desk:px-10">
+      <div className="relative mx-auto flex w-full max-w-[1320px] flex-col items-center gap-12 px-5 pt-[72px] pb-14 desk:my-auto desk:flex-row desk:px-10">
         <div className="w-full min-w-0 desk:flex-[1.6_1_0]">
           <div className="eyebrow inline-flex items-center gap-2.5 border border-ink-3 px-3.5 py-2 text-mist">
             <span className="block size-[7px] bg-orange" aria-hidden="true" />
@@ -91,7 +91,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="eyebrow relative mx-auto flex max-w-[1320px] items-center gap-4 px-5 pb-7 text-stone desk:px-10">
+      <div className="eyebrow relative mx-auto flex w-full max-w-[1320px] items-center gap-4 px-5 pb-7 text-stone desk:px-10">
         <span>SCROLL</span>
         <span className="relative block h-7 w-px overflow-hidden bg-ink-3" aria-hidden="true">
           <span className="absolute top-0 left-0 block h-3 w-px animate-scroll-cue bg-orange" />

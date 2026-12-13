@@ -64,10 +64,29 @@ The index of all case studies. The individual case study page (`/case-studies/[s
 The article index. The user chose listing only for now; the single article page (`/insights/[slug]`) comes later, so card links 404 until then.
 
 - Data: `src/content/insights.ts`, **dummy** (ten invented articles reusing placeholder photos), kept newest first. The first entry is the lead article. Each has a slug, kind (Essay, Brief, Industry note, Guide), read time in minutes, ISO date, title, summary and image. `formatDate` gives "26 NOV 2026" with fixed three-letter months (en-GB's "SEPT" was avoided on purpose). The homepage Insights section shows the three latest from the same list.
-- Hero (ink): breadcrumb, "Notes / from the / field." on three lines with "field" highlighted, and a short intro. The user wants it the same height as the case studies hero at every width: both titles are three lines, and both intros get `max-desk:min-h-[4lh]` so phone wrapping can't make them differ. Keep the two in step if either changes.
+- Hero (ink): breadcrumb, "Notes / from the / field." on three lines with "field" highlighted, and a short intro. The user wants it the same height as the case studies hero at every width: both titles are three lines that never wrap on desktop (`desk:whitespace-nowrap`; at about 900px the case studies title used to wrap to four), and both intros get `min-h-[4lh]` so text wrapping can't make them differ. Keep the two in step if either changes.
 - 01 Articles (paper, `ArticleGrid.tsx`): filter buttons by type (Essays, Briefs, Industry notes, Guides; no counts), then the latest article as a lead (large photo beside type, read time, title, summary, date and "Read article"), then the rest three per row (two on tablets, one on phones). Cards are open like the case studies: photo, type and read time, title, a three-line summary, a divider and the date. Same hover as case studies (zoom, corner frame around the whole card, arrow, orange title). Filtering drops the lead treatment and shows every match in the grid.
 - 02 Request a proposal (`Contact index="02"`), then the footer.
 - Nav, footer and the homepage's "All insights" link point to `/insights`.
+
+## Solutions page (`/solutions`)
+
+Implements `project/Solutions.dc.html` from the design artifact. The user asked to keep the site's existing backgrounds and page format, so the design's topo SVG and its own header and footer are replaced by the usual hero (grid plus glow, with the living background behind it), `SectionRule`, `SectionHeading`, `Contact` and `SiteFooter`. All copy is in `src/content/solutions.ts`, and section components are in `src/components/solutions/`.
+
+- Hero (ink): breadcrumb, "Six solutions. One decision cycle." with "One" highlighted, intro, and a "Jump to a solution" index (number, title, stage).
+- 01 The decision cycle (paper, `DecisionCycle.tsx`): four stage cards (Understand, Decide, Grow, Improve & modernise) with chips linking to their solutions. Hover or focus turns a card dark, fills the top bar up to that stage and lifts the outlined number (`.cyc-*` in `globals.css`). The round stage number sits above the bar's orange fill (`z-index: 1`). Cards have 12px top padding so the round stage numbers aren't clipped. Four columns on desktop, two on tablets, one on phones.
+- 02 Our solutions (sand, `SolutionsAccordion.tsx`, client): six accordion items, one open at a time, all closed on load (user's request). Closed items show a thumbnail. Open items show the intro, deliverables A–F, "Request a proposal" and "Related case studies" (to `/case-studies`), plus a photo and a "Typical engagement" box. Each item's id is its anchor (`/solutions#data-analytics` and so on). Any same-page link to that hash (hero index, cycle chips, footer) and a hash on arrival or typed in the address bar open the item and scroll to it. When jumping, the previously open item closes instantly (`data-instant`) so the scroll lands exactly. If it animated, its thumbnail sliding back would rewrap its title and push the target down.
+- 03 How we get to the answer (ink, `Methods.tsx`): research methods and strategy frameworks as tags, on the dot pattern used by About's Vision & Mission.
+- 04 Ways to engage (paper, `WaysToEngage.tsx`): Project-based, Retainer (dark) and On-demand briefs.
+- 05 Request a proposal (`Contact index="05"`), then the footer.
+- The nav and the footer's Company link go to `/solutions`, and the footer's Solutions column links to each item's anchor. The homepage capabilities section keeps its `#services` id.
+- Photos are reused placeholders. The design asks for renders: rock strata, aerial grid, road junction, coastline or port, production line, and stone lit in orange.
+
+## Hero heights
+
+The user wants two sets of matching heroes:
+- Home, About and Solutions share one height on desktop through `.hero-fill` in `globals.css`. Its `min-height` follows the homepage hero's natural height (the tallest of the three, 829px at 900px wide rising to 942px) with a few px spare. The section becomes a flex column and the content block uses `desk:my-auto`, so About and Solutions centre their content in the extra space. If the homepage hero's content changes, re-measure and update the `clamp()`. `SiteHeader` and the homepage scroll cue have `w-full` so they keep full width in that flex column. Below 900px the three stack to very different heights (about 1,360px, 1,190px and 1,100px on a phone) and are left at their natural height.
+- Case Studies and Insights: see the Insights page section.
 
 ## Interactions
 
@@ -115,4 +134,5 @@ Code is in `src/components/background/`: `LivingBackground.tsx` (canvas), `engin
 - About page photos are reused homepage placeholders and need real Bitrock photography.
 - Case studies are dummy data; the individual case study page is next.
 - Articles are dummy data; the single article page (`/insights/[slug]`) is still to design.
+- Solutions photos are placeholders for the renders the design describes.
 - Before launch: wire up the proposal form, replace the placeholder stats, case studies, articles, `[YOUR EMAIL]` and social links, and replace the photos.

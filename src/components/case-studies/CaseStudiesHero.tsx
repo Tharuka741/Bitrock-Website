@@ -33,14 +33,14 @@ export function CaseStudiesHero() {
         </nav>
 
         <div className="mt-8 flex flex-col gap-10 desk:flex-row desk:items-end desk:justify-between">
-          <h1 className="m-0 font-display text-[clamp(44px,5.6vw,84px)] leading-[0.95] font-extrabold tracking-[-0.015em] uppercase wdth-118">
+          <h1 className="m-0 font-display text-[clamp(44px,5.6vw,84px)] desk:whitespace-nowrap leading-[0.95] font-extrabold tracking-[-0.015em] uppercase wdth-118">
             Decisions,
             <br />
             backed by
             <br />
             <span className="bg-orange px-[0.1em] text-ink [box-decoration-break:clone]">evidence</span>.
           </h1>
-          <p className="m-0 max-w-[440px] text-xl leading-normal text-mist max-desk:min-h-[4lh] desk:mb-2">
+          <p className="m-0 max-w-[440px] text-xl leading-normal text-mist min-h-[4lh] desk:mb-2">
             A selection of research, analytics and strategy engagements. Each one started with a real decision and
             ended with a plan.
           </p>

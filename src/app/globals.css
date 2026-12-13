@@ -302,6 +302,265 @@
     }
   }
 
+  /* Main heroes (home, About, Solutions) share one height on desktop. The
+     value tracks the homepage hero's natural height (829px at 900px wide,
+     942px from about 1440px) with a few px to spare, so all three come out
+     equal. If the homepage hero's content changes, re-measure and update. */
+  @media (width >= 56.25rem) {
+    .hero-fill {
+      display: flex;
+      flex-direction: column;
+      min-height: clamp(834px, calc(646px + 20.75vw), 946px);
+    }
+  }
+
+  /* Solutions: decision cycle stages. A hovered (or focused) stage turns
+     dark, and the bar along the top fills up to and including that stage. */
+  .cyc {
+    border-left: 1px solid var(--color-mist);
+  }
+  .cyc-stage {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 340px;
+    /* Room above the bar so the round stage numbers aren't clipped. */
+    padding: 12px 28px 28px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border-right: 1px solid var(--color-mist);
+    border-bottom: 1px solid var(--color-mist);
+    transition:
+      background 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+      color 0.45s;
+  }
+  @media (width >= 40rem) {
+    .cyc-stage {
+      min-height: 460px;
+    }
+  }
+  .cyc-seg {
+    position: relative;
+    height: 3px;
+    margin: 0 -28px;
+    background: var(--color-mist);
+  }
+  .cyc-seg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .cyc-node {
+    position: absolute;
+    z-index: 1; /* above the bar's orange fill */
+    top: -11px;
+    left: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--color-rule);
+    border-radius: 50%;
+    background: var(--color-paper);
+    color: var(--color-slate);
+    font: 500 11px var(--font-jetbrains), ui-monospace, monospace;
+    transition: all 0.4s;
+  }
+  .cyc-big {
+    position: absolute;
+    right: -10px;
+    bottom: -34px;
+    font-family: var(--font-archivo), sans-serif;
+    font-variation-settings: "wdth" 125;
+    font-weight: 900;
+    font-size: 200px;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-rust);
+    opacity: 0.35;
+    pointer-events: none;
+    transition:
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.45s;
+  }
+  .cyc-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--color-mist);
+    background: #fff;
+    color: var(--color-ink);
+    transition: all 0.45s;
+  }
+  .cyc-icon svg {
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .cyc-muted {
+    color: var(--color-slate);
+    transition: color 0.45s;
+  }
+  .cyc-chip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    border: 1px solid var(--color-mist);
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none;
+    transition:
+      background 0.3s,
+      border-color 0.3s,
+      color 0.3s,
+      padding 0.3s;
+  }
+  .cyc-chip-arrow {
+    color: var(--color-orange);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: all 0.3s;
+  }
+  .cyc-stage:is(:hover, :focus-within) {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .cyc-stage:is(:hover, :focus-within) .cyc-big {
+    opacity: 0.9;
+    transform: translate(-14px, -10px);
+  }
+  .cyc-stage:is(:hover, :focus-within) .cyc-icon {
+    background: var(--color-orange);
+    border-color: var(--color-orange);
+    color: var(--color-ink);
+  }
+  .cyc-stage:is(:hover, :focus-within) .cyc-icon svg {
+    transform: rotate(-12deg) scale(1.08);
+  }
+  .cyc-stage:is(:hover, :focus-within) .cyc-muted {
+    color: var(--color-stone);
+  }
+  .cyc-stage:is(:hover, :focus-within) .cyc-node {
+    background: var(--color-orange);
+    border-color: var(--color-orange);
+    color: var(--color-ink);
+  }
+  .cyc-stage:is(:hover, :focus-within) .cyc-chip {
+    background: var(--color-ink-2);
+    border-color: var(--color-ink-3);
+    color: var(--color-paper);
+  }
+  .cyc-stage:is(:hover, :focus-within) .cyc-chip-arrow {
+    opacity: 1;
+    transform: none;
+  }
+  .cyc-stage .cyc-chip:is(:hover, :focus-visible) {
+    padding-left: 18px;
+    background: var(--color-orange);
+    border-color: var(--color-orange);
+    color: var(--color-ink);
+  }
+  .cyc-stage .cyc-chip:is(:hover, :focus-visible) span {
+    color: var(--color-ink);
+  }
+  /* Fill the bar up to the active stage; earlier stages' nodes turn orange. */
+  .cyc:has(.cyc-stage:nth-child(1):is(:hover, :focus-within)) .cyc-stage:nth-child(-n + 1) .cyc-seg::after,
+  .cyc:has(.cyc-stage:nth-child(2):is(:hover, :focus-within)) .cyc-stage:nth-child(-n + 2) .cyc-seg::after,
+  .cyc:has(.cyc-stage:nth-child(3):is(:hover, :focus-within)) .cyc-stage:nth-child(-n + 3) .cyc-seg::after,
+  .cyc:has(.cyc-stage:nth-child(4):is(:hover, :focus-within)) .cyc-stage:nth-child(-n + 4) .cyc-seg::after {
+    transform: scaleX(1);
+  }
+  .cyc:has(.cyc-stage:nth-child(2):is(:hover, :focus-within)) .cyc-stage:nth-child(1) .cyc-node,
+  .cyc:has(.cyc-stage:nth-child(3):is(:hover, :focus-within)) .cyc-stage:nth-child(-n + 2) .cyc-node,
+  .cyc:has(.cyc-stage:nth-child(4):is(:hover, :focus-within)) .cyc-stage:nth-child(-n + 3) .cyc-node {
+    border-color: var(--color-orange);
+    color: var(--color-rust);
+  }
+
+  /* Solutions accordion */
+  .sol-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .sol-panel[data-open="true"] {
+    grid-template-rows: 1fr;
+  }
+  .sol-panel-inner {
+    opacity: 0;
+    transform: translateY(-12px);
+    transition:
+      opacity 0.45s,
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .sol-panel[data-open="true"] .sol-panel-inner {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.15s, 0s;
+  }
+  /* Jumping from a link: the previously open item snaps shut. */
+  [data-instant] .sol-panel,
+  [data-instant] .sol-panel-inner,
+  [data-instant] .sol-thumb {
+    transition: none;
+  }
+  .sol-thumb {
+    width: 260px;
+    transition:
+      width 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.35s;
+  }
+  .sol-head[aria-expanded="true"] .sol-thumb {
+    width: 0;
+    opacity: 0;
+  }
+  .sol-title {
+    transition:
+      transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+      color 0.3s;
+  }
+  .sol-thumb-img {
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .sol-arrow {
+    border: 1px solid var(--color-rule);
+    color: var(--color-ink);
+    transition:
+      transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+      background 0.3s,
+      border-color 0.3s,
+      color 0.3s;
+  }
+  .sol-head[aria-expanded="true"] .sol-arrow {
+    transform: rotate(90deg);
+    background: var(--color-orange);
+    border-color: var(--color-orange);
+  }
+  @media (hover: hover) {
+    .sol-head:hover .sol-title {
+      transform: translateX(12px);
+      color: var(--color-rust);
+    }
+    .sol-head:hover .sol-thumb-img {
+      transform: scale(1.06);
+    }
+    .sol-head:hover .sol-arrow {
+      background: var(--color-ink);
+      border-color: var(--color-ink);
+      color: var(--color-paper);
+    }
+  }
+
   /* Case study list rows */
   .case-row {
     transition:
