@@ -36,6 +36,7 @@ Decisions made at the start:
 ## Content changes
 
 - How we work, step 05: the title is just "Implement" and the body is "We support execution with KPIs, progress reviews and periodic updates helping organisations stay on top." It must fit on 4 lines, like the other steps.
+- The "Ways to engage" row that ended the homepage How we work section was removed (user's request). The section now ends on the stats. Engagement models live only on the Solutions page (`engagementModels` in `src/content/solutions.ts`).
 
 ## About page (`/about`)
 

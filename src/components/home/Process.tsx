@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { engagementModels, steps } from "@/content/home";
+import { steps } from "@/content/home";
 import { PlaceholderFlag, SectionRule } from "@/components/ui/SectionRule";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StatCounters } from "./StatCounters";
@@ -48,16 +48,6 @@ export function Process() {
         <PlaceholderFlag>SAMPLE FIGURES · REPLACE WITH REAL NUMBERS BEFORE LAUNCH</PlaceholderFlag>
       </div>
       <StatCounters />
-
-      <div className="mt-[72px] grid grid-cols-1 items-start gap-6 border-t border-mist pt-7 desk:grid-cols-[200px_repeat(3,minmax(0,1fr))]">
-        <div className="eyebrow text-rust">WAYS TO ENGAGE</div>
-        {engagementModels.map((m) => (
-          <div key={m.title}>
-            <div className="text-lg font-bold">{m.title}</div>
-            <div className="text-[15px] text-slate">{m.body}</div>
-          </div>
-        ))}
-      </div>
     </section>
   );
 }

@@ -217,12 +217,6 @@ export const stats = [
   { value: "9", suffix: "", tag: "INDUSTRIES", label: "industries covered, from education to energy" },
 ];
 
-export const engagementModels = [
-  { title: "Project-based", body: "A defined scope and timeline." },
-  { title: "Retainer", body: "Ongoing research and strategy support." },
-  { title: "On-demand briefs", body: "Fast answers to focused questions." },
-];
-
 export const industryDetails = [
   { name: "Education & EdTech", q: "Where is demand for our programmes heading, and who are we really competing with?", asks: ["Student & parent studies", "Market sizing", "Feasibility for new campuses"] },
   { name: "Food & Beverage", q: "Will a new outlet or format pay back in this location?", asks: ["Feasibility studies", "Time & motion studies", "Consumer research"] },
