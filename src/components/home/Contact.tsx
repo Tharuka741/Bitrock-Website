@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Arrow } from "@/components/ui/ButtonLink";
+import { SlideArrow } from "@/components/ui/ButtonLink";
 
 const field =
   "border border-rule bg-white p-3.5 font-sans text-[17px] tracking-normal text-ink outline-none focus:border-ink";
@@ -100,9 +100,9 @@ export function Contact({ index = "08" }: { index?: string }) {
               </div>
               <button
                 type="submit"
-                className="flex cursor-pointer justify-between border-0 bg-ink px-6 py-[18px] font-sans text-base font-bold text-paper transition-colors hover:bg-ink-3"
+                className="btn-wipe btn-wipe-dark flex cursor-pointer justify-between px-[22.5px] py-[16.5px] font-sans text-base"
               >
-                Send request <Arrow />
+                Send request <SlideArrow />
               </button>
               <div className="text-sm text-slate">Confidential by default. Your data and plans stay with us.</div>
             </form>

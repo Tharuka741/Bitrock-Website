@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SlideArrow } from "@/components/ui/ButtonLink";
 import { contact, footerColumns, socials } from "@/content/home";
 import { Logo, Wordmark } from "@/components/ui/Logo";
 
@@ -57,9 +58,9 @@ export function SiteFooter() {
             <span className="text-stone">{contact.email}</span>
             <a
               href="#contact"
-              className="mt-2 self-start bg-orange px-[18px] py-3 text-[15px] font-bold text-ink no-underline hover:bg-amber hover:text-ink"
+              className="btn-wipe mt-2 self-start px-[16.5px] py-[10.5px] text-[15px]"
             >
-              Request a proposal →
+              Request a proposal <SlideArrow />
             </a>
           </div>
         </div>

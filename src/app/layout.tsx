@@ -29,6 +29,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // Lets Next.js jump straight to the top on page changes instead of
+      // smooth-scrolling (which got cut short and could land on the footer).
+      data-scroll-behavior="smooth"
       className={`${archivo.variable} ${nunitoSans.variable} ${jetbrainsMono.variable}`}
     >
       <body>{children}</body>

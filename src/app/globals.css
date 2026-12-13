@@ -47,8 +47,25 @@
 }
 
 @layer base {
+  :root {
+    /* Sticky site header (SiteHeader.tsx): full height over the hero, slim
+       once scrolled. */
+    --header-h: 102px;
+    --header-slim: 64px;
+  }
+  @media (width >= 56.25rem) {
+    :root {
+      --header-h: 106px;
+      --header-slim: 72px;
+    }
+  }
   html {
     scroll-behavior: smooth;
+    /* Anchor jumps land below the (slim, scrolled) sticky header. */
+    scroll-padding-top: var(--header-slim);
+    /* No rubber-band bounce past the top or bottom: it showed the paper page
+       colour above the dark hero and below the dark footer. */
+    overscroll-behavior-y: none;
   }
   body {
     margin: 0;
@@ -146,6 +163,155 @@
   }
   .nav-link:hover {
     color: var(--color-orange);
+  }
+
+  /* Header links: two small crop marks (the site's corner-frame motif) close
+     in around the hovered link. The current page keeps its marks, in orange. */
+  .head-link {
+    position: relative;
+    padding: 9px 12px;
+    color: var(--color-stone);
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+  .head-mark {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border: 0 solid var(--color-mist);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.25s ease,
+      translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+      border-color 0.25s ease;
+  }
+  .head-mark[data-c="tl"] {
+    top: 0;
+    left: 0;
+    border-top-width: 1.5px;
+    border-left-width: 1.5px;
+    translate: -5px -5px;
+  }
+  .head-mark[data-c="br"] {
+    bottom: 0;
+    right: 0;
+    border-bottom-width: 1.5px;
+    border-right-width: 1.5px;
+    translate: 5px 5px;
+  }
+  .head-link:hover,
+  .head-link:focus-visible,
+  .head-link[aria-current="page"] {
+    color: var(--color-paper);
+  }
+  .head-link:hover .head-mark,
+  .head-link:focus-visible .head-mark,
+  .head-link[aria-current="page"] .head-mark {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .head-link[aria-current="page"] .head-mark {
+    border-color: var(--color-orange);
+  }
+
+  /* Wipe button (header "Work with us" and every "Request a proposal"): on
+     hover a second colour wipes across from the left inside an outline, and the
+     arrow slides out and back in. Default is orange with an ink wipe (for dark
+     sections); .btn-wipe-dark is ink with an orange wipe (for light ones);
+     .btn-wipe-ghost is an outline that fills with paper (secondary, dark). */
+  .btn-wipe {
+    --btn-bg: var(--color-orange);
+    --btn-fg: var(--color-ink);
+    --btn-wipe: var(--color-ink);
+    --btn-wipe-fg: var(--color-orange);
+    --btn-edge: var(--color-orange);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    font-weight: 700;
+    color: var(--btn-fg);
+    background: var(--btn-bg);
+    border: 1.5px solid var(--btn-edge);
+    text-decoration: none;
+    transition:
+      color 0.35s ease,
+      border-color 0.35s ease;
+  }
+  .btn-wipe-dark {
+    --btn-bg: var(--color-ink);
+    --btn-fg: var(--color-paper);
+    --btn-wipe: var(--color-orange);
+    --btn-wipe-fg: var(--color-ink);
+    --btn-edge: var(--color-ink);
+  }
+  /* Outlined, for secondary buttons on dark sections: paper wipes in. */
+  .btn-wipe-ghost {
+    --btn-bg: transparent;
+    --btn-fg: var(--color-paper);
+    --btn-wipe: var(--color-paper);
+    --btn-wipe-fg: var(--color-ink);
+    --btn-edge: var(--color-slate);
+    font-weight: 600;
+  }
+  .btn-wipe-ghost:hover,
+  .btn-wipe-ghost:focus-visible {
+    border-color: var(--color-paper);
+  }
+  .btn-wipe::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--btn-wipe);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .btn-wipe:hover,
+  .btn-wipe:focus-visible {
+    color: var(--btn-wipe-fg);
+  }
+  .btn-wipe:hover::before,
+  .btn-wipe:focus-visible::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  /* 1em tall so the arrow glyph's fallback font can't make the button taller
+     than one with text only. */
+  .btn-arrow {
+    display: inline-grid;
+    align-items: center;
+    height: 1em;
+    line-height: 1;
+    overflow: hidden;
+  }
+  .btn-arrow i {
+    grid-area: 1 / 1;
+    font-style: normal;
+    transition: translate 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .btn-arrow i + i {
+    translate: -120% 0;
+  }
+  .btn-wipe:hover .btn-arrow i,
+  .btn-wipe:focus-visible .btn-arrow i {
+    translate: 120% 0;
+  }
+  .btn-wipe:hover .btn-arrow i + i,
+  .btn-wipe:focus-visible .btn-arrow i + i {
+    translate: 0 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .head-mark,
+    .btn-wipe::before,
+    .btn-arrow i {
+      transition: none;
+    }
   }
 
   /* Statement: words darken as they scroll into view */
@@ -300,6 +466,30 @@
     .cap-tile[data-open="true"] {
       flex-grow: 4.2;
     }
+  }
+
+  /* Sticky site header: clear over the hero; further down, hidden while
+     scrolling down and shown (solid, slim) on scroll up. */
+  .site-header {
+    transition:
+      background-color 0.3s ease,
+      box-shadow 0.3s ease,
+      translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  /* Hidden while scrolling down; keyboard focus always brings it back. */
+  .site-header[data-hidden="true"]:not(:focus-within) {
+    translate: 0 -100%;
+  }
+  .site-header[data-scrolled="true"] {
+    background-color: var(--color-ink);
+    box-shadow: inset 0 -1px 0 var(--color-ink-3);
+  }
+  .site-header-bar {
+    height: var(--header-h);
+    transition: height 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .site-header[data-scrolled="true"] .site-header-bar {
+    height: var(--header-slim);
   }
 
   /* Main heroes (home, About, Solutions) share one height on desktop. The

@@ -6,7 +6,7 @@ import Image from "next/image";
 import { solutions } from "@/content/solutions";
 import { SectionRule } from "@/components/ui/SectionRule";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Arrow, ButtonLink } from "@/components/ui/ButtonLink";
+import { Arrow, ButtonLink, SlideArrow } from "@/components/ui/ButtonLink";
 
 const letters = "ABCDEFGHIJ";
 
@@ -35,7 +35,9 @@ export function SolutionsAccordion() {
       setOpen(i);
     });
     openRef.current = i;
-    const top = item.getBoundingClientRect().top + window.scrollY - 24;
+    // Land below the sticky header (its height is the html scroll padding).
+    const headerH = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const top = item.getBoundingClientRect().top + window.scrollY - headerH - 24;
     window.scrollTo({ top, behavior });
     requestAnimationFrame(() => setInstant(-1));
   }, []);
@@ -170,12 +172,9 @@ export function SolutionsAccordion() {
                           ))}
                         </ul>
                         <div className="mt-auto flex flex-wrap items-center gap-5 pt-9">
-                          <a
-                            href="#contact"
-                            className="bg-ink px-[22px] py-3.5 text-[15px] font-bold text-paper no-underline transition-colors hover:bg-ink-3 hover:text-paper"
-                          >
-                            Request a proposal →
-                          </a>
+                          <ButtonLink href="#contact" variant="dark" size="sm">
+                            Request a proposal <SlideArrow />
+                          </ButtonLink>
                           <ButtonLink href="/case-studies" variant="underline">
                             Related case studies <Arrow />
                           </ButtonLink>

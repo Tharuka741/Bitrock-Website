@@ -3,8 +3,8 @@
 
 export const navLinks = [
   { label: "About", href: "/about" },
-  { label: "Case Studies", href: "/case-studies" },
   { label: "Solutions", href: "/solutions" },
+  { label: "Case Studies", href: "/case-studies" },
   { label: "Insights", href: "/insights" },
 ];
 

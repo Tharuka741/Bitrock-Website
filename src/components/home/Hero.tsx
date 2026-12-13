@@ -1,5 +1,5 @@
 import { industries } from "@/content/home";
-import { Arrow, ButtonLink } from "@/components/ui/ButtonLink";
+import { ButtonLink, SlideArrow } from "@/components/ui/ButtonLink";
 import { SiteHeader } from "./SiteHeader";
 import { CornerMarks } from "@/components/ui/CornerMarks";
 import { ChevronDots } from "./ChevronDots";
@@ -62,7 +62,7 @@ export function Hero() {
           </p>
           <div className="mt-9 flex flex-wrap gap-3.5">
             <ButtonLink href="#contact">
-              Request a proposal <Arrow />
+              Request a proposal <SlideArrow />
             </ButtonLink>
             <ButtonLink href="#services" variant="ghost">
               Explore our solutions

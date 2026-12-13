@@ -4,6 +4,12 @@
 
 Running notes for Claude on what has been built, what was decided and why, and what's open. Keep this up to date as work happens. README.md is the public intro for the repo, so keep it short and put working detail here.
 
+## Scrolling
+
+- `<html data-scroll-behavior="smooth">` in `layout.tsx` is required. Without it, the CSS `scroll-behavior: smooth` made Next's scroll-to-top on page changes animate, get cut short by the new page and leave the user near the footer.
+
+- `html` has `overscroll-behavior-y: none` (user's request). The Mac trackpad and iPhone bounce past the top and bottom showed the paper colour above the dark hero and below the dark footer. Trade-off: no bounce at the page ends, and no pull-to-refresh on mobile browsers. Making the bounce show ink instead isn't simple: paper comes from the body background spreading to the whole canvas, and section colours rely on that (see Living background, layer 3).
+
 ## Working agreements
 
 - Ask before any major decision (new libraries, structural changes, design changes beyond what was asked) and plan it together first.
@@ -42,7 +48,7 @@ Built in Next.js directly. The hero, Who we are and section 03 follow mockups th
 - 04 Stats (paper): reuses `StatCounters` and the homepage `stats`. Then 05 the homepage's Request a proposal section, then the footer.
 - All copy is in `src/content/about.ts` and comes from the user (mockups and confirmed vision/mission). All four About photos are reused homepage placeholders.
 - Section components are in `src/components/about/`.
-- The header is now a shared `SiteHeader` (`src/components/home/SiteHeader.tsx`), used by both pages' heroes. Nav and footer links are routes or `/#section` links via `next/link`, so they work from any page. "Request a proposal" stays `#contact`, which exists on both pages.
+- The header is a shared `SiteHeader` (`src/components/home/SiteHeader.tsx`), placed at the top of every page's hero. It is **sticky** (user's request): a spacer of `--header-h` (102px, or 106px from 900px wide) holds its place in the hero, and the bar itself is `position: fixed`, transparent and full height over the hero. Further down it hides while the user scrolls down and slides back in on any scroll up (6px threshold against trackpad jitter; keyboard focus inside it also brings it back), solid ink with a 1px inset line and slim at `--header-slim` (64px, or 72px from 900px wide). The user asked for this because the full and always-visible bar felt bulky (`.site-header` and `.site-header-bar` in `globals.css`). The line is an inset shadow so it adds no height. `html` gets `scroll-padding-top: var(--header-slim)` so anchor jumps land below the slim bar, and the Solutions accordion reads that value too. Nav links are ordered About, Solutions, Case Studies, Insights (user's request) in normal case. Uppercase was tried and dropped as too bulky. The footer keeps its own order. Hover and active states are "option A", picked by the user from three previews (crop marks, numbered index, sliding plate): header links (`.head-link`) are stone, and on hover two small mist crop marks (`.head-mark`, top-left and bottom-right) close in and the text turns white. The current page (`aria-current` from `usePathname`, which also matches child routes) keeps its marks in orange. The header button reads "Work with us" (still `#contact`). Nav and footer links are routes or `/#section` links via `next/link`, so they work from any page. The header button stays `#contact`, which exists on every page.
 - `Contact` takes an `index` prop for its section number (08 on the homepage, 05 on About).
 - The living background runs on `/about` too. The engine only draws particles when the page has a `[data-chevron]`, so About gets the contours only.
 
@@ -100,6 +106,7 @@ The user wants two sets of matching heroes:
   - Black and white by default. The hovered panel's photo returns to colour with a 4% zoom. This only applies under `(hover: hover)`, so touch screens keep the colour.
   - Panels stay equal width. The design's widen-on-hover had never worked because of a CSS conflict. Once fixed, it rewrapped the other panels' text and knocked the big numbers out of line, so it was dropped. Offer it to the user again only with a fix for that.
   - Step text is white and semibold. Bold (700) pushes step 05 past 4 lines at 1440px. At about 1280px, step 05 runs to 5 lines.
+- **Wipe buttons** (`.btn-wipe` in `globals.css`, the user's chosen "option A"): used for the header's "Work with us" and every "Request a proposal" (home hero, footer, the Solutions accordion) and the form's "Send request" (dark). They have a 1.5px outline; on hover a second colour wipes across from the left and `SlideArrow` (in `ButtonLink.tsx`) slides out and back in. Default is orange with an ink wipe, for dark sections. `.btn-wipe-dark` (`ButtonLink variant="dark"`) is ink with an orange wipe, for light sections. `.btn-wipe-ghost` (`variant="ghost"`, the hero's "Explore our solutions") is a slate outline that fills with paper and dark text. `.btn-arrow` is fixed at 1em tall because the arrow glyph comes from a fallback font and otherwise made buttons with an arrow 3px taller. `ButtonLink`'s `primary` variant is a wipe button, and its padding is 1.5px less to keep the old size.
 - **Tailwind gotcha**: component classes are in `@layer components`, which utilities override. Don't set the same property as a utility (for example `flex-[1_1_0]`) on an element whose component class changes it on hover.
 
 ## Living background
@@ -130,7 +137,7 @@ Code is in `src/components/background/`: `LivingBackground.tsx` (canvas), `engin
 ## Open items
 
 - **Layer 4** (next): cursor glow on dark sections, image parallax, living grain. Keep it as restrained as layers 1–3. Interaction with the grayscale step photos needs thought.
-- **"1 Issue" badge** in the Next.js dev overlay on the user's dev server. It couldn't be reproduced headless. It's waiting on the user to click the badge and share the message (possibly a browser extension causing a hydration warning).
+- **"1 Issue" badge** in the Next.js dev overlay on the user's dev server. It was probably Next's missing `data-scroll-behavior` warning, now fixed. Confirm with the user that the badge is gone.
 - About page photos are reused homepage placeholders and need real Bitrock photography.
 - Case studies are dummy data; the individual case study page is next.
 - Articles are dummy data; the single article page (`/insights/[slug]`) is still to design.
