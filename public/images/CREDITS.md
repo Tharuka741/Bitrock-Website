@@ -1,6 +1,6 @@
 # Image credits
 
-All photos are from Unsplash, used under the Unsplash License (https://unsplash.com/license).
+Photos in this folder are from Unsplash, used under the Unsplash License (https://unsplash.com/license).
 Placeholder imagery only: replace with Bitrock's own photography before launch.
 
 | File | Photographer | Source |
@@ -16,3 +16,5 @@ Placeholder imagery only: replace with Bitrock's own photography before launch.
 | article-2.jpg | Sebastian Herrmann | https://unsplash.com/photos/O2o1hzDA7iE |
 | article-3.jpg | Vitaly Gariev | https://unsplash.com/photos/wAgfqXpYqug |
 | footer.jpg | Danny Rienecker | https://unsplash.com/photos/Mp3ddlRVo4Y |
+
+`new/` holds Bitrock's own images, supplied by the team (one render per capability, named after it; used in the homepage capability tiles and on the Solutions page).

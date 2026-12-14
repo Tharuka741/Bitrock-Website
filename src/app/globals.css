@@ -413,13 +413,19 @@
   }
 
   /* Capability tiles. One element per tile: the open one grows while the
-     previous one shrinks, the dark fill fades in, and the details arrive
-     once the tile is mostly open (and leave quickly when it closes). */
+     previous one shrinks, the dark fill fades in, an orange bar runs across
+     the top, the photo is revealed by five retracting ink bands, and the
+     details arrive once the tile is mostly open (and leave quickly when it
+     closes). */
   .cap-tile {
+    --cap-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    /* Photo height: the design's 300px from 1280px wide, shorter on smaller
+       desktops so the open tile's list and link still fit in the row. */
+    --cap-img-h: 300px;
     background: #fff;
     border-color: var(--color-mist);
     transition:
-      flex-grow 0.7s cubic-bezier(0.65, 0, 0.35, 1),
+      flex-grow 0.7s var(--cap-ease),
       background-color 0.45s ease,
       border-color 0.45s ease;
   }
@@ -428,20 +434,134 @@
     border-color: var(--color-ink);
   }
   .cap-tile[data-open="false"]:hover {
-    border-color: var(--color-stone);
+    border-color: var(--color-ink);
   }
+  .cap-bar {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 3;
+    height: 3px;
+    background: var(--color-orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.9s var(--cap-ease);
+  }
+  .cap-tile[data-open="true"] .cap-bar {
+    transform: scaleX(1);
+    transition-delay: 0.2s;
+  }
+
+  /* Photo across the top of the open tile. */
+  .cap-img {
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--cap-img-h);
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.2s ease,
+      visibility 0s 0.2s;
+  }
+  .cap-tile[data-open="true"] .cap-img {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 0.3s ease 0.2s,
+      visibility 0s;
+  }
+  .cap-photo {
+    transition: transform 1.2s var(--cap-ease);
+  }
+  .cap-tile:hover .cap-photo {
+    transform: scale(1.04);
+  }
+  .cap-frame {
+    position: absolute;
+    inset: 12px;
+    pointer-events: none;
+  }
+  .cap-frame span {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 0 solid var(--color-paper);
+  }
+  .cap-frame [data-c="tl"] { left: 0; top: 0; border-left-width: 1.5px; border-top-width: 1.5px; }
+  .cap-frame [data-c="tr"] { right: 0; top: 0; border-right-width: 1.5px; border-top-width: 1.5px; }
+  .cap-frame [data-c="bl"] { left: 0; bottom: 0; border-left-width: 1.5px; border-bottom-width: 1.5px; }
+  .cap-frame [data-c="br"] { right: 0; bottom: 0; border-right-width: 1.5px; border-bottom-width: 1.5px; }
+  .cap-strata {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+  }
+  .cap-strata span {
+    flex: 1;
+    background: var(--color-ink);
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+  .cap-tile[data-open="true"] .cap-strata span {
+    animation: cap-strata 0.8s var(--cap-ease) both;
+  }
+  @keyframes cap-strata {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+
+  /* Closed state: number, icon, vertical title, plus. */
   .cap-closed {
-    transition: opacity 0.35s ease 0.3s;
+    transition: opacity 0.3s ease 0.3s;
   }
   .cap-closed[data-open="true"] {
     opacity: 0;
     pointer-events: none;
-    transition-duration: 0.15s;
     transition-delay: 0s;
   }
+  .cap-closed:focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: -4px;
+  }
+  .cap-icon {
+    display: flex;
+    color: var(--color-slate);
+    transition:
+      color 0.3s ease,
+      translate 0.4s var(--cap-ease);
+  }
+  .cap-title {
+    transition: translate 0.4s var(--cap-ease);
+  }
+  .cap-plus {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--color-rule);
+    border-radius: 50%;
+    font-size: 18px;
+    line-height: 1;
+    transition: all 0.35s var(--cap-ease);
+  }
+  .cap-closed:hover .cap-icon {
+    color: var(--color-orange);
+    translate: 0 -3px;
+  }
+  .cap-closed:hover .cap-plus {
+    background: var(--color-orange);
+    border-color: var(--color-orange);
+    rotate: 90deg;
+  }
+
+  /* Open state. */
   .cap-open {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(14px);
     transition:
       opacity 0.15s ease,
       transform 0.15s ease;
@@ -451,8 +571,58 @@
     transform: none;
     transition:
       opacity 0.45s ease 0.35s,
-      transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s;
+      transform 0.6s var(--cap-ease) 0.35s;
   }
+  .cap-explore {
+    display: inline-flex;
+    gap: 10px;
+    margin-top: 18px;
+    padding-bottom: 2px;
+    border-bottom: 2px solid var(--color-orange);
+    color: var(--color-orange);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .cap-explore span {
+    transition: transform 0.3s ease;
+  }
+  .cap-explore:hover {
+    color: var(--color-paper);
+  }
+  .cap-explore:hover span {
+    transform: translateX(4px);
+  }
+
+  /* "Not sure where to start?" tile: dark, with an orange glow that drifts
+     up on hover. */
+  .cap-cta {
+    background: linear-gradient(165deg, var(--color-ink-2) 0%, var(--color-ink) 55%, #3a2a16 100%);
+  }
+  .cap-cta-glow {
+    position: absolute;
+    right: -60%;
+    bottom: -45%;
+    width: 180%;
+    height: 120%;
+    background: radial-gradient(closest-side, rgb(245 137 43 / 0.55), rgb(178 94 20 / 0.28) 45%, rgb(178 94 20 / 0) 100%);
+    opacity: 0.85;
+    pointer-events: none;
+    transition:
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.6s ease;
+  }
+  .cap-cta:hover .cap-cta-glow {
+    transform: translate(-8%, -10%) scale(1.15);
+    opacity: 1;
+  }
+  .cap-cta-arrow {
+    display: inline-block;
+    transition: transform 0.3s ease;
+  }
+  .cap-cta:hover .cap-cta-arrow {
+    transform: translateX(5px);
+  }
+
   @media (width >= 56.25rem) {
     .cap-tile {
       flex: 1 1 0;
@@ -460,11 +630,23 @@
          width from the start and never reflow mid-animation. Free space is
          the row (container minus 80px padding) minus six 8px gaps, six
          tiles' 2px borders and the CTA's 44px padding; the open tile gets
-         4.2 of 10.8 shares, plus its own border. */
-      --cap-open-w: calc((min(1320px, 100vw) - 80px - 48px - 12px - 44px) * 4.2 / 10.8 + 2px);
+         4.6 of 11.2 shares, plus its own border. */
+      --cap-open-w: calc((min(1320px, 100vw) - 80px - 48px - 12px - 44px) * 4.6 / 11.2 + 2px);
+      --cap-img-h: clamp(200px, 50vw - 340px, 300px);
     }
     .cap-tile[data-open="true"] {
-      flex-grow: 4.2;
+      flex-grow: 4.6;
+    }
+    .cap-title {
+      rotate: 180deg;
+    }
+    .cap-closed:hover .cap-title {
+      translate: 0 -6px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cap-tile[data-open="true"] .cap-strata span {
+      animation: none;
     }
   }
 

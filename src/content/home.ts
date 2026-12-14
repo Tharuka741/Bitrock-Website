@@ -43,6 +43,12 @@ export const pillars = [
 
 export type Capability = {
   title: string;
+  /** Used in the tile's "Explore …" link. */
+  short: string;
+  /** The matching item on the Solutions page (`/solutions#id`). */
+  solution: string;
+  /** Photo across the top of the open tile (`public/images/new`). */
+  image: string;
   desc: string;
   tags: string[];
 };
@@ -50,6 +56,9 @@ export type Capability = {
 export const capabilities: Capability[] = [
   {
     title: "Market Research & Intelligence",
+    short: "research",
+    solution: "market-research",
+    image: "/images/new/market research.png",
     desc: "Primary and secondary research that gives you an accurate, current picture of your market, customers and competitors.",
     tags: [
       "Market sizing (TAM, SAM, SOM)",
@@ -61,6 +70,9 @@ export const capabilities: Capability[] = [
   },
   {
     title: "Data & Analytics",
+    short: "analytics",
+    solution: "data-analytics",
+    image: "/images/new/data analytics.png",
     desc: "We collect, structure and analyse data so your decisions rest on evidence, not instinct.",
     tags: [
       "Survey design & fieldwork",
@@ -73,6 +85,9 @@ export const capabilities: Capability[] = [
   },
   {
     title: "Corporate Strategy",
+    short: "strategy",
+    solution: "corporate-strategy",
+    image: "/images/new/corporate.png",
     desc: "We help leadership teams set direction, allocate resources and plan for what comes next.",
     tags: [
       "Strategic planning & roadmaps",
@@ -85,6 +100,9 @@ export const capabilities: Capability[] = [
   },
   {
     title: "Growth & Go-to-Market",
+    short: "growth",
+    solution: "growth-go-to-market",
+    image: "/images/new/go to market.png",
     desc: "Strategies that take products, services and brands into new markets and new customer segments.",
     tags: [
       "Market entry",
@@ -97,6 +115,9 @@ export const capabilities: Capability[] = [
   },
   {
     title: "Operations Optimisation",
+    short: "operations",
+    solution: "operations-optimisation",
+    image: "/images/new/operations.png",
     desc: "Evidence-based improvements that raise productivity, improve service and reduce cost.",
     tags: [
       "Process mapping",
@@ -108,6 +129,9 @@ export const capabilities: Capability[] = [
   },
   {
     title: "Business Transformation",
+    short: "transformation",
+    solution: "business-transformation",
+    image: "/images/new/business transformations.png",
     desc: "Roadmaps that help organisations adopt new technology, data and ways of working.",
     tags: [
       "Digital roadmaps",

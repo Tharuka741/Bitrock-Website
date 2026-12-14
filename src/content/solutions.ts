@@ -39,7 +39,7 @@ export const solutions: Solution[] = [
       title: "Market assessment reports",
       body: "Size, structure, growth drivers and competitive landscape of a market or sector.",
     },
-    image: "/images/step-research.jpg",
+    image: "/images/new/market research.png",
   },
   {
     id: "data-analytics",
@@ -60,7 +60,7 @@ export const solutions: Solution[] = [
       title: "Customer and stakeholder studies",
       body: "Surveys, interviews and focus groups with customers, students, employees or partners.",
     },
-    image: "/images/step-analyse.jpg",
+    image: "/images/new/data analytics.png",
   },
   {
     id: "corporate-strategy",
@@ -81,7 +81,7 @@ export const solutions: Solution[] = [
       title: "Commercial due diligence",
       body: "An independent view of a target's market, position and growth outlook for investors.",
     },
-    image: "/images/step-strategise.jpg",
+    image: "/images/new/corporate.png",
   },
   {
     id: "growth-go-to-market",
@@ -102,7 +102,7 @@ export const solutions: Solution[] = [
       title: "Market entry and GTM plans",
       body: "Where to play, how to win and the route to market for a new city, country or segment.",
     },
-    image: "/images/banner.jpg",
+    image: "/images/new/go to market.png",
   },
   {
     id: "operations-optimisation",
@@ -123,7 +123,7 @@ export const solutions: Solution[] = [
       title: "Operational efficiency reviews",
       body: "On-site studies that reveal bottlenecks, cost drivers and productivity gains.",
     },
-    image: "/images/case-featured.jpg",
+    image: "/images/new/operations.png",
   },
   {
     id: "business-transformation",
@@ -144,7 +144,7 @@ export const solutions: Solution[] = [
       title: "Transformation roadmaps",
       body: "A phased plan for the technology, data and people changes that create real business value.",
     },
-    image: "/images/step-implement.jpg",
+    image: "/images/new/business transformations.png",
   },
 ];
 

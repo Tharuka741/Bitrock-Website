@@ -87,7 +87,7 @@ Implements `project/Solutions.dc.html` from the design artifact. The user asked 
 - 04 Ways to engage (paper, `WaysToEngage.tsx`): Project-based, Retainer (dark) and On-demand briefs.
 - 05 Request a proposal (`Contact index="05"`), then the footer.
 - The nav and the footer's Company link go to `/solutions`, and the footer's Solutions column links to each item's anchor. The homepage capabilities section keeps its `#services` id.
-- Photos are reused placeholders. The design asks for renders: rock strata, aerial grid, road junction, coastline or port, production line, and stone lit in orange.
+- Photos are the user's images from `public/images/new`, the same one per item as the homepage capability tiles (`image` in `solutions.ts`; keep the two lists in step).
 
 ## Hero heights
 
@@ -97,12 +97,15 @@ The user wants two sets of matching heroes:
 
 ## Interactions
 
-- **Capability tiles** (`Capabilities.tsx`, `.cap-*` in `globals.css`):
-  - Every tile stays mounted and animates `flex-grow` (4.2 when open, 1 when closed), so the opening and closing tiles resize together. The old version swapped elements and felt abrupt.
+- **Capability tiles** (`Capabilities.tsx`, `.cap-*` in `globals.css`). They follow the design's newer tile layout (user's request, Dec 2026). Only the tiles changed; the section heading and copy did not.
+  - Row is 660px tall on desktop. Every tile stays mounted and animates `flex-grow` (4.6 when open, 1 when closed; the last tile is 1.6), so the opening and closing tiles resize together.
+  - Closed: number, line icon, vertical title and a round "+". On hover the icon turns orange and lifts, the title nudges up and the "+" fills orange and turns.
+  - Open (ink): an orange bar runs across the top, then a photo is revealed by five ink bands retracting right to left (`.cap-strata`), with paper crop marks. Over the photo are a "CAPABILITY 0X / 06" tag and the icon on an orange square. Below are the title, description, a two-column list with orange squares (one column when the tile is under 340px inside) and "Explore {short} →", which goes to `/solutions#<id>`. The user approved those links; they had been removed earlier.
+  - Photo height is `--cap-img-h`: 300px from 1280px wide, down to 200px at 900px, so the list and link always fit in the row. Checked for every tile from 900 to 1440. The photos are the user's own images from `public/images/new` (`image` in `capabilities`, `home.ts`; the Solutions page uses the same ones). All six are renders, named after their capability: `market research.png` (glowing cube in a bronze grid), `data analytics.png` (amber data terrain), `corporate.png` (exploded bronze blocks), `go to market.png` (amber ribbon between stone platforms), `operations.png` (stone to amber glass bar; it was "operations .png" with a stray space, renamed) and `business transformations.png` (concrete cube dissolving into light). The user picked these by naming the files; to swap one, replace the file under the same name.
   - Details fade in once the tile is mostly open. They're laid out at the final open width (`--cap-open-w`), so they never reflow mid-animation. If the row's gaps, padding, borders or flex shares change, update that `calc()`.
-  - The title shrinks to fit with `min(34px, 8.6cqi)`. "TRANSFORMATION" used to clip at fixed 34px below about 1500px wide.
   - Hover opens a tile after a 110ms delay; click and keyboard focus open it at once.
-  - There are no "Explore" links inside the tiles. The orange tile is the only call to action.
+  - The last tile ("Not sure where to start?") is dark with an orange glow that drifts on hover (`.cap-cta`), as in the design (user's choice).
+  - Phones: tiles stack. Closed tiles are a row (number, icon, title, "+"); the open one shows the photo on top.
 - **How we work photos** (`.photo-bw` inside `.photo-group`):
   - Black and white by default. The hovered panel's photo returns to colour with a 4% zoom. This only applies under `(hover: hover)`, so touch screens keep the colour.
   - Panels stay equal width. The design's widen-on-hover had never worked because of a CSS conflict. Once fixed, it rewrapped the other panels' text and knocked the big numbers out of line, so it was dropped. Offer it to the user again only with a fix for that.
@@ -142,5 +145,4 @@ Code is in `src/components/background/`: `LivingBackground.tsx` (canvas), `engin
 - About page photos are reused homepage placeholders and need real Bitrock photography.
 - Case studies are dummy data; the individual case study page is next.
 - Articles are dummy data; the single article page (`/insights/[slug]`) is still to design.
-- Solutions photos are placeholders for the renders the design describes.
 - Before launch: wire up the proposal form, replace the placeholder stats, case studies, articles, `[YOUR EMAIL]` and social links, and replace the photos.

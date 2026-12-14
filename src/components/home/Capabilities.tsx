@@ -1,11 +1,41 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { capabilities } from "@/content/home";
 import { SectionRule } from "@/components/ui/SectionRule";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const num = (i: number) => `0${i + 1}`;
+
+// Line icons from the design, one per capability, in the same order.
+const icons = [
+  "M11 4.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M16 16l4.5 4.5",
+  "M4 20h16M7 20v-6M12 20V8M17 20v-9",
+  "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17M15.5 8.5l-2 5-5 2 2-5z",
+  "M3.5 17.5l6-6 4 4 7-7.5M15 8h5.5v5.5",
+  "M19.5 12a7.5 7.5 0 0 1-13 5.1M4.5 12a7.5 7.5 0 0 1 13-5.1M17.5 3.5v3.6h-3.6M6.5 20.5v-3.6h3.6",
+  "M12 3.5l8.5 4.5-8.5 4.5-8.5-4.5zM3.5 12.5l8.5 4.5 8.5-4.5M3.5 16.5l8.5 4.5 8.5-4.5",
+];
+
+function Icon({ i, size, stroke }: { i: number; size: number; stroke: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={stroke}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={icons[i]} />
+    </svg>
+  );
+}
 
 export function Capabilities() {
   const [open, setOpen] = useState(0);
@@ -39,7 +69,7 @@ export function Capabilities() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-2 desk:h-[560px] desk:flex-row" onMouseLeave={cancelHover}>
+        <div className="flex flex-col gap-2 desk:h-[660px] desk:flex-row" onMouseLeave={cancelHover}>
           {capabilities.map((c, i) => {
             const isOpen = i === open;
             return (
@@ -49,20 +79,53 @@ export function Capabilities() {
                 className="cap-tile relative min-w-0 overflow-hidden border"
                 onMouseEnter={() => hoverOpen(i)}
               >
-                {/* Collapsed: number + vertical title. The whole tile is the button. */}
+                {/* Photo across the top of the open tile, revealed by five ink
+                    bands that retract one after another. */}
+                <div className="cap-img" aria-hidden="true">
+                  <Image
+                    src={c.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 900px) 480px, 100vw"
+                    className="cap-photo object-cover"
+                  />
+                  <span className="cap-frame">
+                    <span data-c="tl" />
+                    <span data-c="tr" />
+                    <span data-c="bl" />
+                    <span data-c="br" />
+                  </span>
+                  <span className="cap-strata">
+                    {[0, 1, 2, 3, 4].map((b) => (
+                      <span key={b} style={{ animationDelay: `${0.25 + b * 0.08}s` }} />
+                    ))}
+                  </span>
+                </div>
+                <span className="cap-bar" aria-hidden="true" />
+
+                {/* Collapsed: number, icon, vertical title and a plus. The whole tile is the button. */}
                 <button
                   type="button"
                   onClick={() => setOpen(i)}
                   onFocus={() => setOpen(i)}
                   aria-label={`Show ${c.title}`}
+                  aria-expanded={isOpen}
                   aria-hidden={isOpen}
                   tabIndex={isOpen ? -1 : 0}
-                  className="cap-closed flex min-h-[120px] w-full cursor-pointer flex-col items-start justify-between px-[22px] py-7 text-left text-ink desk:absolute desk:inset-0 desk:h-full max-desk:data-[open=true]:hidden"
                   data-open={isOpen}
+                  className="cap-closed relative z-[1] flex min-h-[120px] w-full cursor-pointer items-center gap-4 px-[18px] py-6 text-left text-ink desk:absolute desk:inset-0 desk:h-full desk:flex-col desk:items-start desk:justify-between max-desk:data-[open=true]:hidden"
                 >
-                  <span className="font-mono text-[13px] text-slate">{num(i)}/</span>
-                  <span className="font-display text-[19px] leading-[1.15] font-bold uppercase wdth-104 desk:rotate-180 desk:[writing-mode:vertical-rl]">
+                  <span className="flex shrink-0 flex-col items-start gap-[18px] max-desk:flex-row max-desk:items-center max-desk:gap-3">
+                    <span className="font-mono text-xs tracking-[0.08em] text-rust">{num(i)}</span>
+                    <span className="cap-icon">
+                      <Icon i={i} size={24} stroke={1.7} />
+                    </span>
+                  </span>
+                  <span className="cap-title font-display text-lg leading-[1.12] font-bold uppercase wdth-104 max-desk:flex-1 desk:max-h-[300px] desk:[writing-mode:vertical-rl]">
                     {c.title}
+                  </span>
+                  <span className="cap-plus" aria-hidden="true">
+                    +
                   </span>
                 </button>
 
@@ -70,30 +133,35 @@ export function Capabilities() {
                 <div
                   inert={!isOpen}
                   data-open={isOpen}
-                  className="cap-open @container flex flex-col justify-between gap-8 p-9 text-paper desk:absolute desk:inset-y-0 desk:left-0 desk:w-[var(--cap-open-w)] max-desk:data-[open=false]:hidden"
+                  className="cap-open @container relative z-[1] flex flex-col px-[30px] pt-[26px] pb-7 text-paper desk:absolute desk:inset-y-0 desk:left-0 desk:w-[var(--cap-open-w)] max-desk:data-[open=false]:hidden"
                 >
-                  <div
-                    className="pointer-events-none absolute -top-[60px] -right-10 font-display text-[300px] leading-none font-black text-ink-2 wdth-125"
-                    aria-hidden="true"
-                  >
-                    {num(i)}
+                  <div className="absolute inset-x-[30px] top-[26px] flex items-center justify-between">
+                    <span className="bg-ink/72 px-[9px] py-[5px] font-mono text-xs tracking-[0.08em] text-paper">
+                      CAPABILITY {num(i)} / 06
+                    </span>
+                    <span className="flex size-11 items-center justify-center bg-orange text-ink">
+                      <Icon i={i} size={22} stroke={1.8} />
+                    </span>
                   </div>
-                  <div className="relative">
-                    <div className="font-mono text-[13px] text-orange">{num(i)}/</div>
-                    <h3 className="mt-4 max-w-[420px] font-display text-[min(34px,8.6cqi)] leading-[1.05] font-extrabold uppercase wdth-112">
-                      {c.title}
-                    </h3>
-                    <p className="mt-4 max-w-[440px] text-mist">{c.desc}</p>
-                  </div>
-                  <div className="relative">
-                    <div className="eyebrow mb-3 text-stone">INCLUDES</div>
-                    <ul className="m-0 flex max-w-[520px] list-none flex-wrap gap-2 p-0">
+                  <h3 className="mt-[calc(var(--cap-img-h)-22px)] font-display text-[min(28px,8.6cqi)] leading-[1.04] font-extrabold uppercase wdth-112">
+                    {c.title}
+                  </h3>
+                  <p className="mt-2.5 text-[15px] leading-normal text-mist">{c.desc}</p>
+                  <div className="mt-auto pt-6">
+                    <ul className="m-0 grid list-none grid-cols-1 gap-x-5 p-0 @[340px]:grid-cols-2">
                       {c.tags.map((t) => (
-                        <li key={t} className="border border-ink-3 px-3 py-1.5 text-sm text-mist">
+                        <li
+                          key={t}
+                          className="flex items-baseline gap-2.5 border-t border-ink-3 py-2 text-sm leading-[1.35] text-mist"
+                        >
+                          <span className="size-1.5 shrink-0 -translate-y-0.5 bg-orange" aria-hidden="true" />
                           {t}
                         </li>
                       ))}
                     </ul>
+                    <Link href={`/solutions#${c.solution}`} className="cap-explore">
+                      Explore {c.short} <span aria-hidden="true">→</span>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -101,13 +169,16 @@ export function Capabilities() {
           })}
           <a
             href="#contact"
-            className="hidden min-w-0 flex-col justify-between bg-orange px-[22px] py-7 text-ink no-underline hover:bg-amber hover:text-ink desk:flex desk:flex-[1.6_1_0]"
+            className="cap-cta relative hidden min-w-0 flex-col justify-between overflow-hidden px-[22px] py-7 text-paper no-underline hover:text-paper desk:flex desk:flex-[1.6_1_0]"
           >
-            <span className="eyebrow">REQUEST A PROPOSAL ↗</span>
-            <span className="font-display text-lg leading-[1.15] font-extrabold uppercase wdth-104">
+            <span className="cap-cta-glow" aria-hidden="true" />
+            <span className="eyebrow relative text-orange">REQUEST A PROPOSAL ↗</span>
+            <span className="relative font-display text-lg leading-[1.15] font-extrabold uppercase wdth-104">
               Not sure where to start?
               <br />
-              <span className="text-base font-semibold normal-case">Tell us the decision →</span>
+              <span className="text-base font-semibold text-mist normal-case">
+                Tell us the decision <span className="cap-cta-arrow text-orange">→</span>
+              </span>
             </span>
           </a>
         </div>
