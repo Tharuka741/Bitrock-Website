@@ -12,7 +12,7 @@ const letters = "ABCDEFGHIJ";
 
 /**
  * One solution open at a time; all start closed. Any link on the page to
- * `#<solution id>` (hero index, decision cycle chips, footer) opens that
+ * `#<solution id>` (hero index, "Where we help" chips, footer) opens that
  * solution and scrolls to it. When jumping, the previously open panel closes
  * instantly (it is usually off screen), so the target's position is final
  * before the scroll starts; the target itself still animates open.

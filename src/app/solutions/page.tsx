@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SolutionsHero } from "@/components/solutions/SolutionsHero";
-import { DecisionCycle } from "@/components/solutions/DecisionCycle";
+import { WhereWeHelp } from "@/components/solutions/WhereWeHelp";
 import { SolutionsAccordion } from "@/components/solutions/SolutionsAccordion";
 import { Methods } from "@/components/solutions/Methods";
 import { WaysToEngage } from "@/components/solutions/WaysToEngage";
@@ -20,7 +20,7 @@ export default function SolutionsPage() {
       <LivingBackground />
       <main className="overflow-x-clip">
         <SolutionsHero />
-        <DecisionCycle />
+        <WhereWeHelp />
         <SolutionsAccordion />
         <Methods />
         <WaysToEngage />

@@ -148,11 +148,17 @@ export const solutions: Solution[] = [
   },
 ];
 
-export const cycleStages = [
-  { name: "Understand", line: "See the market as it really is.", icon: "search", solutions: [0, 1] },
-  { name: "Decide", line: "Choose a direction with confidence.", icon: "compass", solutions: [2] },
-  { name: "Grow", line: "Take it to market.", icon: "trend", solutions: [3] },
-  { name: "Improve & modernise", line: "Run leaner and adapt.", icon: "cycle", solutions: [4, 5] },
+/** "Where we help": the four needs clients come with, and the solutions for each. */
+export const helpNeeds = [
+  { name: "Understand", line: "the market, the customer and the competition.", icon: "search", solutions: [0, 1] },
+  { name: "Decide", line: "on a direction, and what to put behind it.", icon: "compass", solutions: [2] },
+  { name: "Grow", line: "into new markets, segments and channels.", icon: "trend", solutions: [3] },
+  {
+    name: "Improve & modernise",
+    line: "how the business runs, and get it ready for what is next.",
+    icon: "cycle",
+    solutions: [4, 5],
+  },
 ] as const;
 
 export const methods = [

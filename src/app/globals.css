@@ -686,39 +686,34 @@
     }
   }
 
-  /* Solutions: decision cycle stages. A hovered (or focused) stage turns
-     dark, and the bar along the top fills up to and including that stage. */
-  .cyc {
-    border-left: 1px solid var(--color-mist);
-  }
-  .cyc-stage {
+  /* Solutions: "Where we help" need cards. A hovered (or focused) card
+     turns dark and its top bar fills orange. */
+  .need-card {
     position: relative;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     min-height: 340px;
-    /* Room above the bar so the round stage numbers aren't clipped. */
-    padding: 12px 28px 28px;
-    background: var(--color-paper);
+    padding: 0 28px 28px;
+    border: 1px solid #e2ddd5;
     color: var(--color-ink);
-    border-right: 1px solid var(--color-mist);
-    border-bottom: 1px solid var(--color-mist);
     transition:
       background 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
       color 0.45s;
   }
   @media (width >= 40rem) {
-    .cyc-stage {
+    .need-card {
       min-height: 460px;
     }
   }
-  .cyc-seg {
+  .need-bar {
     position: relative;
     height: 3px;
     margin: 0 -28px;
     background: var(--color-mist);
+    transition: background 0.45s;
   }
-  .cyc-seg::after {
+  .need-bar::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -727,24 +722,7 @@
     transform-origin: left;
     transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  .cyc-node {
-    position: absolute;
-    z-index: 1; /* above the bar's orange fill */
-    top: -11px;
-    left: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    border: 1px solid var(--color-rule);
-    border-radius: 50%;
-    background: var(--color-paper);
-    color: var(--color-slate);
-    font: 500 11px var(--font-jetbrains), ui-monospace, monospace;
-    transition: all 0.4s;
-  }
-  .cyc-big {
+  .need-big {
     position: absolute;
     right: -10px;
     bottom: -34px;
@@ -761,10 +739,11 @@
       transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
       opacity 0.45s;
   }
-  .cyc-icon {
+  .need-icon {
     display: flex;
     align-items: center;
     justify-content: center;
+    align-self: flex-start;
     width: 52px;
     height: 52px;
     border: 1px solid var(--color-mist);
@@ -772,14 +751,14 @@
     color: var(--color-ink);
     transition: all 0.45s;
   }
-  .cyc-icon svg {
+  .need-icon svg {
     transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  .cyc-muted {
+  .need-muted {
     color: var(--color-slate);
     transition: color 0.45s;
   }
-  .cyc-chip {
+  .need-chip {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -797,66 +776,55 @@
       color 0.3s,
       padding 0.3s;
   }
-  .cyc-chip-arrow {
+  .need-chip-arrow {
     color: var(--color-orange);
     opacity: 0;
     transform: translateX(-6px);
     transition: all 0.3s;
   }
-  .cyc-stage:is(:hover, :focus-within) {
+  .need-card:is(:hover, :focus-within) {
     background: var(--color-ink);
     color: var(--color-paper);
   }
-  .cyc-stage:is(:hover, :focus-within) .cyc-big {
+  .need-card:is(:hover, :focus-within) .need-bar::after {
+    transform: scaleX(1);
+  }
+  .need-card:is(:hover, :focus-within) .need-big {
     opacity: 0.9;
     transform: translate(-14px, -10px);
   }
-  .cyc-stage:is(:hover, :focus-within) .cyc-icon {
+  .need-card:is(:hover, :focus-within) .need-icon {
     background: var(--color-orange);
     border-color: var(--color-orange);
     color: var(--color-ink);
   }
-  .cyc-stage:is(:hover, :focus-within) .cyc-icon svg {
+  .need-card:is(:hover, :focus-within) .need-icon svg {
     transform: rotate(-12deg) scale(1.08);
   }
-  .cyc-stage:is(:hover, :focus-within) .cyc-muted {
+  .need-card:is(:hover, :focus-within) .need-muted {
     color: var(--color-stone);
   }
-  .cyc-stage:is(:hover, :focus-within) .cyc-node {
-    background: var(--color-orange);
-    border-color: var(--color-orange);
-    color: var(--color-ink);
-  }
-  .cyc-stage:is(:hover, :focus-within) .cyc-chip {
+  .need-card:is(:hover, :focus-within) .need-chip {
     background: var(--color-ink-2);
     border-color: var(--color-ink-3);
     color: var(--color-paper);
   }
-  .cyc-stage:is(:hover, :focus-within) .cyc-chip-arrow {
+  .need-card:is(:hover, :focus-within) .need-chip-arrow {
     opacity: 1;
     transform: none;
   }
-  .cyc-stage .cyc-chip:is(:hover, :focus-visible) {
+  .need-card .need-chip:is(:hover, :focus-visible) {
     padding-left: 18px;
     background: var(--color-orange);
     border-color: var(--color-orange);
     color: var(--color-ink);
   }
-  .cyc-stage .cyc-chip:is(:hover, :focus-visible) span {
-    color: var(--color-ink);
-  }
-  /* Fill the bar up to the active stage; earlier stages' nodes turn orange. */
-  .cyc:has(.cyc-stage:nth-child(1):is(:hover, :focus-within)) .cyc-stage:nth-child(-n + 1) .cyc-seg::after,
-  .cyc:has(.cyc-stage:nth-child(2):is(:hover, :focus-within)) .cyc-stage:nth-child(-n + 2) .cyc-seg::after,
-  .cyc:has(.cyc-stage:nth-child(3):is(:hover, :focus-within)) .cyc-stage:nth-child(-n + 3) .cyc-seg::after,
-  .cyc:has(.cyc-stage:nth-child(4):is(:hover, :focus-within)) .cyc-stage:nth-child(-n + 4) .cyc-seg::after {
-    transform: scaleX(1);
-  }
-  .cyc:has(.cyc-stage:nth-child(2):is(:hover, :focus-within)) .cyc-stage:nth-child(1) .cyc-node,
-  .cyc:has(.cyc-stage:nth-child(3):is(:hover, :focus-within)) .cyc-stage:nth-child(-n + 2) .cyc-node,
-  .cyc:has(.cyc-stage:nth-child(4):is(:hover, :focus-within)) .cyc-stage:nth-child(-n + 3) .cyc-node {
-    border-color: var(--color-orange);
+  .need-chip-num {
     color: var(--color-rust);
+    transition: color 0.2s ease;
+  }
+  .need-card .need-chip:is(:hover, :focus-visible) span {
+    color: var(--color-ink);
   }
 
   /* Solutions accordion */
