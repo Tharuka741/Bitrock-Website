@@ -13,7 +13,7 @@ Running notes for Claude on what has been built, what was decided and why, and w
 ## Working agreements
 
 - Ask before any major decision (new libraries, structural changes, design changes beyond what was asked) and plan it together first.
-- Don't commit unless asked. The folder isn't a git repo yet.
+- Don't commit unless asked. The folder is now a git repo (branch `test` as of Dec 2026).
 - Match the design. When a requested change conflicts with something in the design (for example a line count or a layout), say so instead of quietly trading one off against the other.
 - Check visual changes in a real browser (screenshots at 1440px, about 1280px and phone width) before reporting them as done. Run `npm run build` and `npm run lint`. Use `npm run build` to type-check: `tsc` alone fails on the generated `LayoutProps` types.
 
@@ -86,7 +86,7 @@ Implements `project/Solutions.dc.html` from the design artifact. The user asked 
 - 03 How we get to the answer (ink, `Methods.tsx`): research methods and strategy frameworks as tags, on the dot pattern used by About's Vision & Mission.
 - 04 Ways to engage (paper, `WaysToEngage.tsx`): Project-based, Retainer (dark) and On-demand briefs.
 - 05 Request a proposal (`Contact index="05"`), then the footer.
-- The nav and the footer's Company link go to `/solutions`, and the footer's Solutions column links to each item's anchor. The homepage capabilities section keeps its `#services` id.
+- The nav and the footer's Company link go to `/solutions`, and the footer's Solutions column links to each item's anchor. The homepage Solutions section (`SolutionsOverview`) keeps its `#services` id.
 - Photos are the user's images from `public/images/new`, the same one per item as the homepage capability tiles (`image` in `solutions.ts`; keep the two lists in step).
 
 ## Hero heights
@@ -97,14 +97,14 @@ The user wants two sets of matching heroes:
 
 ## Interactions
 
-- **Capability tiles** (`Capabilities.tsx`, `.cap-*` in `globals.css`). They follow the design's newer tile layout (user's request, Dec 2026). Only the tiles changed; the section heading and copy did not.
+- **Solution tiles** (homepage section 02, `SolutionsOverview.tsx`, `.sol-tile` and `.sol-tile-*` in `globals.css`, data `solutionTiles` / type `SolutionTile` in `home.ts`). Renamed from "Capabilities" on screen and in code (user's request): the rule reads "02 — SOLUTIONS" and "SIX SOLUTIONS · ONE DECISION CYCLE", the intro says "Engage one solution…" and open tiles are tagged "SOLUTION 0X / 06". The names differ from the Solutions page's own `solutions` data and `.sol-*` classes on purpose, so the two never clash. The section keeps its `#services` anchor (the hero's "Explore our solutions" jumps there), so saved `/#services` links still work. They follow the design's newer tile layout (user's request, Dec 2026). Only the tiles changed; the section heading and copy did not.
   - Row is 660px tall on desktop. Every tile stays mounted and animates `flex-grow` (4.6 when open, 1 when closed; the last tile is 1.6), so the opening and closing tiles resize together.
   - Closed: number, line icon, vertical title and a round "+". On hover the icon turns orange and lifts, the title nudges up and the "+" fills orange and turns.
-  - Open (ink): an orange bar runs across the top, then a photo is revealed by five ink bands retracting right to left (`.cap-strata`), with paper crop marks. Over the photo are a "CAPABILITY 0X / 06" tag and the icon on an orange square. Below are the title, description, a two-column list with orange squares (one column when the tile is under 340px inside) and "Explore {short} →", which goes to `/solutions#<id>`. The user approved those links; they had been removed earlier.
-  - Photo height is `--cap-img-h`: 300px from 1280px wide, down to 200px at 900px, so the list and link always fit in the row. Checked for every tile from 900 to 1440. The photos are the user's own images from `public/images/new` (`image` in `capabilities`, `home.ts`; the Solutions page uses the same ones). All six are renders, named after their capability: `market research.png` (glowing cube in a bronze grid), `data analytics.png` (amber data terrain), `corporate.png` (exploded bronze blocks), `go to market.png` (amber ribbon between stone platforms), `operations.png` (stone to amber glass bar; it was "operations .png" with a stray space, renamed) and `business transformations.png` (concrete cube dissolving into light). The user picked these by naming the files; to swap one, replace the file under the same name.
-  - Details fade in once the tile is mostly open. They're laid out at the final open width (`--cap-open-w`), so they never reflow mid-animation. If the row's gaps, padding, borders or flex shares change, update that `calc()`.
+  - Open (ink): an orange bar runs across the top, then a photo is revealed by five ink bands retracting right to left (`.sol-tile-strata`), with paper crop marks. Over the photo are a "CAPABILITY 0X / 06" tag and the icon on an orange square. Below are the title, description, a two-column list with orange squares (one column when the tile is under 340px inside) and "Explore {short} →", which goes to `/solutions#<id>`. The user approved those links; they had been removed earlier.
+  - Photo height is `--sol-tile-img-h`: 300px from 1280px wide, down to 200px at 900px, so the list and link always fit in the row. Checked for every tile from 900 to 1440. The photos are the user's own images from `public/images/new` (`image` in `solutionTiles`, `home.ts`; the Solutions page uses the same ones). All six are renders, named after their capability: `market research.png` (glowing cube in a bronze grid), `data analytics.png` (amber data terrain), `corporate.png` (exploded bronze blocks), `go to market.png` (amber ribbon between stone platforms), `operations.png` (stone to amber glass bar; it was "operations .png" with a stray space, renamed) and `business transformations.png` (concrete cube dissolving into light). The user picked these by naming the files; to swap one, replace the file under the same name.
+  - Details fade in once the tile is mostly open. They're laid out at the final open width (`--sol-tile-open-w`), so they never reflow mid-animation. If the row's gaps, padding, borders or flex shares change, update that `calc()`.
   - Hover opens a tile after a 110ms delay; click and keyboard focus open it at once.
-  - The last tile ("Not sure where to start?") is dark with an orange glow that drifts on hover (`.cap-cta`), as in the design (user's choice).
+  - The last tile ("Not sure where to start?") is dark with an orange glow that drifts on hover (`.sol-tile-cta`), as in the design (user's choice).
   - Phones: tiles stack. Closed tiles are a row (number, icon, title, "+"); the open one shows the photo on top.
 - **How we work photos** (`.photo-bw` inside `.photo-group`):
   - Black and white by default. The hovered panel's photo returns to colour with a 4% zoom. This only applies under `(hover: hover)`, so touch screens keep the colour.

@@ -41,7 +41,7 @@ export const pillars = [
   },
 ];
 
-export type Capability = {
+export type SolutionTile = {
   title: string;
   /** Used in the tile's "Explore …" link. */
   short: string;
@@ -53,7 +53,7 @@ export type Capability = {
   tags: string[];
 };
 
-export const capabilities: Capability[] = [
+export const solutionTiles: SolutionTile[] = [
   {
     title: "Market Research & Intelligence",
     short: "research",

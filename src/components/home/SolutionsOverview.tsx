@@ -3,13 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { capabilities } from "@/content/home";
+import { solutionTiles } from "@/content/home";
 import { SectionRule } from "@/components/ui/SectionRule";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const num = (i: number) => `0${i + 1}`;
 
-// Line icons from the design, one per capability, in the same order.
+// Line icons from the design, one per solution, in the same order.
 const icons = [
   "M11 4.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M16 16l4.5 4.5",
   "M4 20h16M7 20v-6M12 20V8M17 20v-9",
@@ -37,7 +37,7 @@ function Icon({ i, size, stroke }: { i: number; size: number; stroke: number }) 
   );
 }
 
-export function Capabilities() {
+export function SolutionsOverview() {
   const [open, setOpen] = useState(0);
   const hoverTimer = useRef<number | undefined>(undefined);
 
@@ -53,7 +53,7 @@ export function Capabilities() {
   return (
     <section id="services" data-bg="sand" className="relative py-[120px]">
       <div className="mx-auto max-w-[1320px] px-5 desk:px-10">
-        <SectionRule index="02" label="CAPABILITIES" aside={<span>SIX CAPABILITIES · ONE DECISION CYCLE</span>} />
+        <SectionRule index="02" label="SOLUTIONS" aside={<span>SIX SOLUTIONS · ONE DECISION CYCLE</span>} />
 
         <div className="mt-12 mb-14 flex flex-col items-start justify-between gap-8 desk:flex-row desk:items-end">
           <SectionHeading>
@@ -65,43 +65,43 @@ export function Capabilities() {
           </SectionHeading>
           <p className="m-0 max-w-[420px] text-ink-3">
             Our services cover the full decision cycle, from understanding a market to planning and delivering
-            growth. Engage one capability or an integrated programme.
+            growth. Engage one solution or an integrated programme.
           </p>
         </div>
 
         <div className="flex flex-col gap-2 desk:h-[660px] desk:flex-row" onMouseLeave={cancelHover}>
-          {capabilities.map((c, i) => {
+          {solutionTiles.map((c, i) => {
             const isOpen = i === open;
             return (
               <div
                 key={c.title}
                 data-open={isOpen}
-                className="cap-tile relative min-w-0 overflow-hidden border"
+                className="sol-tile relative min-w-0 overflow-hidden border"
                 onMouseEnter={() => hoverOpen(i)}
               >
                 {/* Photo across the top of the open tile, revealed by five ink
                     bands that retract one after another. */}
-                <div className="cap-img" aria-hidden="true">
+                <div className="sol-tile-img" aria-hidden="true">
                   <Image
                     src={c.image}
                     alt=""
                     fill
                     sizes="(min-width: 900px) 480px, 100vw"
-                    className="cap-photo object-cover"
+                    className="sol-tile-photo object-cover"
                   />
-                  <span className="cap-frame">
+                  <span className="sol-tile-frame">
                     <span data-c="tl" />
                     <span data-c="tr" />
                     <span data-c="bl" />
                     <span data-c="br" />
                   </span>
-                  <span className="cap-strata">
+                  <span className="sol-tile-strata">
                     {[0, 1, 2, 3, 4].map((b) => (
                       <span key={b} style={{ animationDelay: `${0.25 + b * 0.08}s` }} />
                     ))}
                   </span>
                 </div>
-                <span className="cap-bar" aria-hidden="true" />
+                <span className="sol-tile-bar" aria-hidden="true" />
 
                 {/* Collapsed: number, icon, vertical title and a plus. The whole tile is the button. */}
                 <button
@@ -113,18 +113,18 @@ export function Capabilities() {
                   aria-hidden={isOpen}
                   tabIndex={isOpen ? -1 : 0}
                   data-open={isOpen}
-                  className="cap-closed relative z-[1] flex min-h-[120px] w-full cursor-pointer items-center gap-4 px-[18px] py-6 text-left text-ink desk:absolute desk:inset-0 desk:h-full desk:flex-col desk:items-start desk:justify-between max-desk:data-[open=true]:hidden"
+                  className="sol-tile-closed relative z-[1] flex min-h-[120px] w-full cursor-pointer items-center gap-4 px-[18px] py-6 text-left text-ink desk:absolute desk:inset-0 desk:h-full desk:flex-col desk:items-start desk:justify-between max-desk:data-[open=true]:hidden"
                 >
                   <span className="flex shrink-0 flex-col items-start gap-[18px] max-desk:flex-row max-desk:items-center max-desk:gap-3">
                     <span className="font-mono text-xs tracking-[0.08em] text-rust">{num(i)}</span>
-                    <span className="cap-icon">
+                    <span className="sol-tile-icon">
                       <Icon i={i} size={24} stroke={1.7} />
                     </span>
                   </span>
-                  <span className="cap-title font-display text-lg leading-[1.12] font-bold uppercase wdth-104 max-desk:flex-1 desk:max-h-[300px] desk:[writing-mode:vertical-rl]">
+                  <span className="sol-tile-title font-display text-lg leading-[1.12] font-bold uppercase wdth-104 max-desk:flex-1 desk:max-h-[300px] desk:[writing-mode:vertical-rl]">
                     {c.title}
                   </span>
-                  <span className="cap-plus" aria-hidden="true">
+                  <span className="sol-tile-plus" aria-hidden="true">
                     +
                   </span>
                 </button>
@@ -133,17 +133,17 @@ export function Capabilities() {
                 <div
                   inert={!isOpen}
                   data-open={isOpen}
-                  className="cap-open @container relative z-[1] flex flex-col px-[30px] pt-[26px] pb-7 text-paper desk:absolute desk:inset-y-0 desk:left-0 desk:w-[var(--cap-open-w)] max-desk:data-[open=false]:hidden"
+                  className="sol-tile-open @container relative z-[1] flex flex-col px-[30px] pt-[26px] pb-7 text-paper desk:absolute desk:inset-y-0 desk:left-0 desk:w-[var(--sol-tile-open-w)] max-desk:data-[open=false]:hidden"
                 >
                   <div className="absolute inset-x-[30px] top-[26px] flex items-center justify-between">
                     <span className="bg-ink/72 px-[9px] py-[5px] font-mono text-xs tracking-[0.08em] text-paper">
-                      CAPABILITY {num(i)} / 06
+                      SOLUTION {num(i)} / 06
                     </span>
                     <span className="flex size-11 items-center justify-center bg-orange text-ink">
                       <Icon i={i} size={22} stroke={1.8} />
                     </span>
                   </div>
-                  <h3 className="mt-[calc(var(--cap-img-h)-22px)] font-display text-[min(28px,8.6cqi)] leading-[1.04] font-extrabold uppercase wdth-112">
+                  <h3 className="mt-[calc(var(--sol-tile-img-h)-22px)] font-display text-[min(28px,8.6cqi)] leading-[1.04] font-extrabold uppercase wdth-112">
                     {c.title}
                   </h3>
                   <p className="mt-2.5 text-[15px] leading-normal text-mist">{c.desc}</p>
@@ -159,7 +159,7 @@ export function Capabilities() {
                         </li>
                       ))}
                     </ul>
-                    <Link href={`/solutions#${c.solution}`} className="cap-explore">
+                    <Link href={`/solutions#${c.solution}`} className="sol-tile-explore">
                       Explore {c.short} <span aria-hidden="true">→</span>
                     </Link>
                   </div>
@@ -169,15 +169,15 @@ export function Capabilities() {
           })}
           <a
             href="#contact"
-            className="cap-cta relative hidden min-w-0 flex-col justify-between overflow-hidden px-[22px] py-7 text-paper no-underline hover:text-paper desk:flex desk:flex-[1.6_1_0]"
+            className="sol-tile-cta relative hidden min-w-0 flex-col justify-between overflow-hidden px-[22px] py-7 text-paper no-underline hover:text-paper desk:flex desk:flex-[1.6_1_0]"
           >
-            <span className="cap-cta-glow" aria-hidden="true" />
+            <span className="sol-tile-cta-glow" aria-hidden="true" />
             <span className="eyebrow relative text-orange">REQUEST A PROPOSAL ↗</span>
             <span className="relative font-display text-lg leading-[1.15] font-extrabold uppercase wdth-104">
               Not sure where to start?
               <br />
               <span className="text-base font-semibold text-mist normal-case">
-                Tell us the decision <span className="cap-cta-arrow text-orange">→</span>
+                Tell us the decision <span className="sol-tile-cta-arrow text-orange">→</span>
               </span>
             </span>
           </a>

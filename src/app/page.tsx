@@ -1,6 +1,6 @@
 import { Hero } from "@/components/home/Hero";
 import { Statement } from "@/components/home/Statement";
-import { Capabilities } from "@/components/home/Capabilities";
+import { SolutionsOverview } from "@/components/home/SolutionsOverview";
 import { WhyBitrock } from "@/components/home/WhyBitrock";
 import { Process } from "@/components/home/Process";
 import { CaseStudies } from "@/components/home/CaseStudies";
@@ -17,7 +17,7 @@ export default function Home() {
       <main className="overflow-x-clip">
         <Hero />
         <Statement />
-        <Capabilities />
+        <SolutionsOverview />
         <WhyBitrock />
         <Process />
         <CaseStudies />
